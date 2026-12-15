@@ -35,9 +35,23 @@ citation_language = "ko"
       <a href="/posts/%EC%97%AC%EB%B0%B1/">여백</a> ·
       <a href="/posts/%EC%8B%A4%ED%8C%A8/">실패</a>
     </li>
-    <li><strong>영상·SNS·음원 채널 허브:</strong> <span id="cross-links-slot">YouTube 다큐멘터리·Shorts 및 @yeobaek_note0 SNS 카드뉴스는 순차 게시 즉시 이 허브에 상호 연결됩니다.</span></li>
+    <li><strong>The Logos YouTube (<code>@thelogos_dev</code>):</strong>
+      <a href="https://youtu.be/aSvE5YPtC1A" target="_blank" rel="noopener">심층 다큐멘터리 본편 (20분 14초, 3Blue1Brown×Veritasium 스타일)</a> ·
+      <a href="https://youtube.com/shorts/BDUn6YYpxTs" target="_blank" rel="noopener">Shorts #1 (양자 산란 역설)</a> ·
+      <a href="https://youtube.com/shorts/9dCI1OV-GCg" target="_blank" rel="noopener">Shorts #2 (나폴레옹 시계열 함정)</a>
+    </li>
+    <li><strong>여백의 노트 SNS 카드뉴스 (<code>@yeobaek_note0</code>):</strong>
+      <a href="https://www.instagram.com/p/Dg-Sc-tD_N-/" target="_blank" rel="noopener">Instagram (7장 캐러셀)</a> ·
+      <a href="https://www.threads.com/@yeobaek_note0/post/Dg-SiDuCcDU" target="_blank" rel="noopener">Threads (3연속 스레드)</a> ·
+      <a href="https://x.com/yeobaek_note0/status/2132851865712775307" target="_blank" rel="noopener">X (트위터)</a>
+    </li>
+    <li><strong>테마 음원:</strong> 「어긋난 빛이 여는 문」 (저자 최종 테이크 확정 직후 상단/하단 오디오 플레이어 연결)</li>
   </ul>
 </div>
+
+<h2 id="video-essay">심층 다큐멘터리 (20분): 파인만 양자 산란에서 나폴레옹과 AI 수렴 함정까지</h2>
+
+{{< youtube id="aSvE5YPtC1A" title="완벽한 직선은 왜 무너지는가 — 파인만 양자 산란에서 나폴레옹과 AI 수렴 함정까지" >}}
 
 <h2 id="simulator">인터랙티브 시뮬레이터: 양자 산란(탐색 오류) vs. 레이저형 경로 고착</h2>
 
