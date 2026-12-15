@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>경로 충실성의 함정 · 인터랙티브 시뮬레이터</title>
+  <style>
+    :root {
+      --bg: #f6f2ea;
+      --paper: #fffdf8;
+      --paper-2: #ede6d8;
+      --ink: #1e242b;
+      --muted: #5d6a75;
+      --line: #d6cebe;
+      --laser: #d9485f;
+      --quantum: #0d8a7e;
+      --gold: #c98212;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b111d;
+      --paper: #121a2b;
+      --paper-2: #19243b;
+      --ink: #e8eef7;
+      --muted: #9aa8be;
+      --line: #27344f;
+      --laser: #ff6b81;
+      --quantum: #3ee2cc;
+      --gold: #f5b942;
+      --shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+      line-height: 1.55;
+    }
+    .shell {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--quantum);
+      margin-bottom: 4px;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0;
+      line-height: 1.3;
+    }
+    .sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 6px 0 0;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .ctrl {
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .ctrl label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .ctrl input[type="range"] {
+      width: 100%;
+      accent-color: var(--quantum);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    button {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    button:hover { transform: translateY(-1px); border-color: var(--quantum); }
+    button.primary {
+      background: var(--laser);
+      border-color: var(--laser);
+      color: #fff;
+    }
+    button.primary.shifted {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #111;
+    }
+    .stage {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    canvas {
+      width: 100%;
+      height: 360px;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #070d18;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+    .stat {
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .stat .label { font-size: 12px; color: var(--muted); }
+    .stat .val { font-size: 20px; font-weight: 800; margin-top: 2px; }
+    .c-laser { color: var(--laser); }
+    .c-quantum { color: var(--quantum); }
+    .c-gold { color: var(--gold); }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="head">
+      <div>
+        <div class="kicker">Interactive Simulation · ENAQT Scattering vs. Laser Lock-in</div>
+        <h1>양자 산란(탐색 오류) vs. 레이저형 경로 충실성 시뮬레이터</h1>
+        <p class="sub">평온기($t_0$)에는 단일 직선 경로(레이저·AI 합의)가 압도적이지만, 시간 전환($t_0 \to t_1$)이 일어나는 순간 오직 적정 산란(ENAQT·개미 탐색 오류)만 새 목표를 찾습니다.</p>
+      </div>
+      <div class="btn-row">
+        <button id="shiftBtn" class="primary">목표 지형 전환 ($t_0 \to t_1$) 트리거</button>
+        <button id="resetBtn">초기화 ($t_0$)</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="ctrl">
+        <label><span>양자 산란 / 탐색 이탈률 ($\gamma$)</span><span id="scatterVal">0.24</span></label>
+        <input id="scatterRange" type="range" min="0.00" max="0.65" step="0.02" value="0.24" />
+      </div>
+      <div class="ctrl">
+        <label><span>초강력 페로몬 / 레이저 수렴도 ($\beta$)</span><span id="fidelityVal">0.96</span></label>
+        <input id="fidelityRange" type="range" min="0.60" max="1.00" step="0.01" value="0.96" />
+      </div>
+    </div>
+
+    <div class="stage">
+      <canvas id="simCanvas" width="920" height="360"></canvas>
+      <div class="legend">
+        <span><i class="dot" style="background:#ff6b81"></i>레이저형 AI 수렴군 (과거 $t_0$ 경로 고착)</span>
+        <span><i class="dot" style="background:#3ee2cc"></i>양자 산란 / 적응 탐색군 (비축 산란 $\gamma$ 보존)</span>
+        <span><i class="dot" style="background:#f5b942"></i>활성 목표 $U_t$ ($t_0$ 고갈 후 $t_1$ 이동)</span>
+      </div>
+      <div class="metrics">
+        <div class="stat">
+          <div class="label">현재 체제 (Time Regime)</div>
+          <div class="val c-gold" id="regimeLabel">t₀ 정적 평온기</div>
+        </div>
+        <div class="stat">
+          <div class="label">레이저형 AI 집단 포착률</div>
+          <div class="val c-laser" id="laserScore">94%</div>
+        </div>
+        <div class="stat">
+          <div class="label">양자 산란(탐색 보존) 집단 포착률</div>
+          <div class="val c-quantum" id="quantumScore">81%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('simCanvas');
+      const ctx = canvas.getContext('2d');
+      const scatterRange = document.getElementById('scatterRange');
+      const fidelityRange = document.getElementById('fidelityRange');
+      const scatterVal = document.getElementById('scatterVal');
+      const fidelityVal = document.getElementById('fidelityVal');
+      const shiftBtn = document.getElementById('shiftBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const regimeLabel = document.getElementById('regimeLabel');
+      const laserScoreEl = document.getElementById('laserScore');
+      const quantumScoreEl = document.getElementById('quantumScore');
+
+      let shifted = false;
+      let t = 0;
+
+      const t0Target = { x: 640, y: 112 };
+      const t1Target = { x: 710, y: 274 };
+      const origin = { x: 96, y: 180 };
+
+      const laserAgents = Array.from({ length: 34 }, (_, i) => ({
+        phase: (i / 34) * Math.PI * 2,
+        progress: (i * 0.03) % 1,
+        jitter: (Math.random() - 0.5) * 2
+      }));
+
+      const quantumAgents = Array.from({ length: 42 }, (_, i) => ({
+        phase: (i / 42) * Math.PI * 2,
+        progress: (i * 0.024) % 1,
+        angleOffset: ((i % 9) - 4) * 0.14,
+        discover: 0
+      }));
+
+      function applyTheme(theme) {
+        if (theme === 'dark' || theme === 'light') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      }
+
+      function sendHeight() {
+        const h = Math.ceil(document.documentElement.scrollHeight);
+        window.parent?.postMessage({ type: 'thelogos-interactive-height', height: h }, '*');
+      }
+
+      window.addEventListener('message', function (ev) {
+        if (ev.data?.type === 'thelogos-interactive-theme') applyTheme(ev.data.theme);
+        if (ev.data?.type === 'thelogos-interactive-height-request') sendHeight();
+      });
+
+      shiftBtn.addEventListener('click', function () {
+        shifted = !shifted;
+        shiftBtn.classList.toggle('shifted', shifted);
+        shiftBtn.textContent = shifted ? '전환됨: t₁ 새 목표 탐색 중 (클릭 시 복귀)' : '목표 지형 전환 (t₀ → t₁) 트리거';
+        regimeLabel.textContent = shifted ? 't₁ 급변 전환기 (U_t 이동)' : 't₀ 정적 평온기';
+      });
+
+      resetBtn.addEventListener('click', function () {
+        shifted = false;
+        scatterRange.value = '0.24';
+        fidelityRange.value = '0.96';
+        scatterVal.textContent = '0.24';
+        fidelityVal.textContent = '0.96';
+        shiftBtn.classList.remove('shifted');
+        shiftBtn.textContent = '목표 지형 전환 (t₀ → t₁) 트리거';
+        regimeLabel.textContent = 't₀ 정적 평온기';
+      });
+
+      scatterRange.addEventListener('input', () => { scatterVal.textContent = Number(scatterRange.value).toFixed(2); });
+      fidelityRange.addEventListener('input', () => { fidelityVal.textContent = Number(fidelityRange.value).toFixed(2); });
+
+      function step() {
+        t += 0.022;
+        const gamma = parseFloat(scatterRange.value);
+        const beta = parseFloat(fidelityRange.value);
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Background grid
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.10)';
+        ctx.lineWidth = 1;
+        for (let gx = 40; gx < canvas.width; gx += 40) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, canvas.height); ctx.stroke();
+        }
+        for (let gy = 40; gy < canvas.height; gy += 40) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(canvas.width, gy); ctx.stroke();
+        }
+
+        // Draw origin node
+        ctx.fillStyle = '#93c5fd';
+        ctx.beginPath(); ctx.arc(origin.x, origin.y, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '12px sans-serif';
+        ctx.fillText('출발점 (t)', origin.x - 24, origin.y + 24);
+
+        // Draw t0 trap / target
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(t0Target.x, t0Target.y, 26, 0, Math.PI * 2);
+        ctx.strokeStyle = shifted ? 'rgba(255, 107, 129, 0.55)' : '#f5b942';
+        ctx.lineWidth = shifted ? 2 : 3;
+        if (shifted) ctx.setLineDash([5, 4]);
+        ctx.stroke();
+        ctx.fillStyle = shifted ? 'rgba(255, 107, 129, 0.12)' : 'rgba(245, 185, 66, 0.18)';
+        ctx.fill();
+        ctx.fillStyle = shifted ? '#fda4af' : '#fde68a';
+        ctx.fillText(shifted ? '고갈된 과거 목표 (t₀ 맷돌)' : '활성 목표 U(t₀)', t0Target.x - 56, t0Target.y - 34);
+        ctx.restore();
+
+        // Draw t1 shifted target
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(t1Target.x, t1Target.y, shifted ? 28 : 16, 0, Math.PI * 2);
+        ctx.strokeStyle = shifted ? '#3ee2cc' : 'rgba(148, 163, 184, 0.35)';
+        ctx.lineWidth = shifted ? 3 : 1.5;
+        ctx.stroke();
+        ctx.fillStyle = shifted ? 'rgba(62, 226, 204, 0.18)' : 'rgba(148, 163, 184, 0.06)';
+        ctx.fill();
+        ctx.fillStyle = shifted ? '#99f6e4' : '#64748b';
+        ctx.fillText(shifted ? '이동한 새 목표 U(t₁)' : '잠재 미래 목표 (t₁)', t1Target.x - 52, t1Target.y + 42);
+        ctx.restore();
+
+        // Draw rigid laser beam to t0
+        ctx.strokeStyle = 'rgba(255, 107, 129, 0.35)';
+        ctx.lineWidth = 4 * beta;
+        ctx.beginPath();
+        ctx.moveTo(origin.x, origin.y);
+        ctx.lineTo(t0Target.x, t0Target.y);
+        ctx.stroke();
+
+        // Animate laser/convergent agents
+        let laserHits = 0;
+        const laserDispersion = (1 - beta) * 95;
+        for (const a of laserAgents) {
+          a.progress = (a.progress + 0.0085) % 1;
+          const p = a.progress;
+          const px = origin.x + (t0Target.x - origin.x) * p + Math.sin(t + a.phase) * laserDispersion * Math.sin(p * Math.PI);
+          const py = origin.y + (t0Target.y - origin.y) * p + Math.cos(t + a.phase) * laserDispersion * Math.sin(p * Math.PI);
+          if (shifted && p > 0.85) {
+            // trapped in circling ant mill around depleted t0
+            const orb = 20;
+            const mx = t0Target.x + Math.cos(t * 2.5 + a.phase) * orb;
+            const my = t0Target.y + Math.sin(t * 2.5 + a.phase) * orb;
+            ctx.fillStyle = '#ff6b81';
+            ctx.beginPath(); ctx.arc(mx, my, 3.2, 0, Math.PI * 2); ctx.fill();
+            if (laserDispersion > 25 && Math.hypot(mx - t1Target.x, my - t1Target.y) < 120) laserHits++;
+          } else {
+            ctx.fillStyle = '#ff6b81';
+            ctx.beginPath(); ctx.arc(px, py, 3.2, 0, Math.PI * 2); ctx.fill();
+            if (!shifted && p > 0.72) laserHits++;
+          }
+        }
+
+        // Animate quantum-scattered / adaptive-error agents
+        let quantumHits = 0;
+        for (let i = 0; i < quantumAgents.length; i++) {
+          const q = quantumAgents[i];
+          q.progress = (q.progress + 0.0072) % 1;
+          const p = q.progress;
+          const activeTarget = (!shifted || i % 3 === 0 && gamma < 0.08) ? t0Target : t1Target;
+          const waveAmp = (12 + gamma * 210) * Math.sin(p * Math.PI);
+          const spreadAngle = q.angleOffset * (0.4 + gamma * 2.4);
+          const dx = activeTarget.x - origin.x;
+          const dy = activeTarget.y - origin.y;
+          const baseX = origin.x + dx * p;
+          const baseY = origin.y + dy * p;
+          const qx = baseX + Math.sin(t * 1.4 + q.phase) * waveAmp * 0.25;
+          const qy = baseY + spreadAngle * waveAmp * 0.75 + Math.cos(t * 1.7 + q.phase) * waveAmp * 0.32;
+
+          // faint quantum path arc
+          ctx.strokeStyle = 'rgba(62, 226, 204, 0.09)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(origin.x, origin.y);
+          ctx.quadraticCurveTo((origin.x + activeTarget.x) / 2, (origin.y + activeTarget.y) / 2 + spreadAngle * waveAmp, activeTarget.x, activeTarget.y);
+          ctx.stroke();
+
+          ctx.fillStyle = '#3ee2cc';
+          ctx.beginPath(); ctx.arc(qx, qy, 3.3, 0, Math.PI * 2); ctx.fill();
+          if (Math.hypot(qx - (shifted ? t1Target.x : t0Target.x), qy - (shifted ? t1Target.y : t0Target.y)) < 90) {
+            quantumHits++;
+          }
+        }
+
+        // Compute intuitive score metrics reflecting the ENAQT inverted-U & regime flip
+        const effectiveLaser = shifted
+          ? Math.max(4, Math.round((1 - beta) * 145))
+          : Math.min(99, Math.round(68 + beta * 31));
+        const enaqtPeak = 1 - Math.pow((gamma - 0.24) / 0.42, 2);
+        const effectiveQuantum = shifted
+          ? Math.max(12, Math.min(96, Math.round(88 * Math.max(0.15, enaqtPeak))))
+          : Math.max(48, Math.min(91, Math.round(85 - Math.abs(gamma - 0.20) * 55)));
+
+        laserScoreEl.textContent = effectiveLaser + '%';
+        quantumScoreEl.textContent = effectiveQuantum + '%';
+
+        requestAnimationFrame(step);
+      }
+
+      applyTheme('dark');
+      sendHeight();
+      window.addEventListener('resize', sendHeight);
+      requestAnimationFrame(step);
+    })();
+  </script>
+</body>
+</html>

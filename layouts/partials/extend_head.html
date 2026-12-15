@@ -92,3 +92,36 @@ site.Params.description -}}
 
 <!-- Inject FAQ structured data if defined in the page front matter -->
 {{ partial "seo-faq.html" . }}
+
+{{- /* Highwire Press / Google Scholar & ScholarlyArticle JSON-LD for hosted research papers */}}
+{{- if .Params.citation_pdf_url }}
+<meta name="citation_title" content="{{ .Params.citation_title | default .Title }}">
+<meta name="citation_author" content="{{ .Params.citation_author | default "Kim, Daeyoung" }}">
+<meta name="citation_publication_date" content="{{ .Params.citation_date | default (.PublishDate.Format "2006/01/02") }}">
+<meta name="citation_pdf_url" content="{{ .Params.citation_pdf_url | absURL }}">
+<meta name="citation_abstract_html_url" content="{{ .Permalink }}">
+<meta name="citation_language" content="{{ .Params.citation_language | default "en" }}">
+{{- with .Params.tags }}
+<meta name="citation_keywords" content="{{ delimit . "; " }}">
+{{- end }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": {{ (.Params.citation_title | default .Title) | jsonify | safeJS }},
+  "alternativeHeadline": {{ .Title | jsonify | safeJS }},
+  "author": {
+    "@type": "Person",
+    "name": "Daeyoung Kim",
+    "sameAs": "https://orcid.org/0009-0006-0636-9273"
+  },
+  "datePublished": {{ (.PublishDate.Format "2006-01-02") | jsonify | safeJS }},
+  "url": {{ .Permalink | jsonify | safeJS }},
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": {{ (.Params.citation_pdf_url | absURL) | jsonify | safeJS }},
+    "encodingFormat": "application/pdf"
+  }
+}
+</script>
+{{- end }}
