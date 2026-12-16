@@ -13,6 +13,7 @@ citation_title = "The Trail-Fidelity Trap: Quantum Scattering, Time-Varying Huma
 citation_author = "Kim, Daeyoung"
 citation_date = "2026/12/15"
 citation_pdf_url = "https://thelogos.dev/papers/The_Trail_Fidelity_Trap_Paper_EN.pdf"
+citation_doi = "10.5281/zenodo.25267239"
 citation_language = "ko"
 +++
 
@@ -23,6 +24,7 @@ citation_language = "ko"
 <div class="my-6 p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/60">
   <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">Connected Research &amp; Media Hub · Daeyoung Kim (ORCID: 0009-0006-0636-9273)</div>
   <ul class="space-y-1.5 text-sm md:text-base m-0 pl-5">
+    <li><strong>영구 DOI (Zenodo Open Access):</strong> <a href="https://doi.org/10.5281/zenodo.25267239" target="_blank" rel="noopener">10.5281/zenodo.25267239</a> · <a href="https://osf.io/preprints/metaarxiv/upbr7_v1" target="_blank" rel="noopener">MetaArXiv (OSF)</a></li>
     <li><strong>영문 학술논문 전문 (PDF, 21p):</strong> <a href="/papers/The_Trail_Fidelity_Trap_Paper_EN.pdf" target="_blank" rel="noopener">The_Trail_Fidelity_Trap_Paper_EN.pdf</a></li>
     <li><strong>국문 학술논문 전문 (PDF, 21p):</strong> <a href="/papers/The_Trail_Fidelity_Trap_Paper_KO.pdf" target="_blank" rel="noopener">경로_충실성의_함정_학술논문_KO.pdf</a></li>
     <li><strong>인터랙티브 시뮬레이터:</strong> <a href="#simulator">양자 산란 vs. 레이저 고착 &amp; 목표 전환 시뮬레이터 바로가기</a></li>
@@ -36,7 +38,8 @@ citation_language = "ko"
       <a href="/posts/%EC%8B%A4%ED%8C%A8/">실패</a>
     </li>
     <li><strong>The Logos YouTube (<code>@thelogos_dev</code>):</strong>
-      <a href="https://youtu.be/5D17ll9IIMI" target="_blank" rel="noopener">AI가 똑똑해질수록 인류가 같이 무너지는 이유 (20분 본편)</a> ·
+      <a href="https://youtu.be/5D17ll9IIMI" target="_blank" rel="noopener">AI가 똑똑해질수록 인류가 같이 무너지는 이유 (20분 본편 · KR)</a> ·
+      <a href="https://youtu.be/VTRVUOJqkcw" target="_blank" rel="noopener">Why Smarter AI Makes Humanity Fail Together (21-min Documentary · EN)</a> ·
       <a href="https://youtube.com/shorts/mdI0IwQVXfc" target="_blank" rel="noopener">Shorts #1 (AI가 100% 정답만 쫓을 때)</a> ·
       <a href="https://youtube.com/shorts/ZDu8zK0nrXg" target="_blank" rel="noopener">Shorts #2 (AI가 미래를 최적화할 수 없는 이유)</a>
     </li>

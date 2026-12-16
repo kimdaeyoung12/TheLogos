@@ -101,6 +101,9 @@ site.Params.description -}}
 <meta name="citation_pdf_url" content="{{ .Params.citation_pdf_url | absURL }}">
 <meta name="citation_abstract_html_url" content="{{ .Permalink }}">
 <meta name="citation_language" content="{{ .Params.citation_language | default "en" }}">
+{{- with .Params.citation_doi }}
+<meta name="citation_doi" content="{{ . }}">
+{{- end }}
 {{- with .Params.tags }}
 <meta name="citation_keywords" content="{{ delimit . "; " }}">
 {{- end }}
@@ -116,6 +119,10 @@ site.Params.description -}}
     "sameAs": "https://orcid.org/0009-0006-0636-9273"
   },
   "datePublished": {{ (.PublishDate.Format "2006-01-02") | jsonify | safeJS }},
+  {{- with .Params.citation_doi }}
+  "identifier": {{ (printf "https://doi.org/%s" .) | jsonify | safeJS }},
+  "sameAs": {{ (printf "https://doi.org/%s" .) | jsonify | safeJS }},
+  {{- end }}
   "url": {{ .Permalink | jsonify | safeJS }},
   "encoding": {
     "@type": "MediaObject",
