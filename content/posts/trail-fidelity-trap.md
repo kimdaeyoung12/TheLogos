@@ -38,8 +38,8 @@ citation_language = "ko"
       <a href="/posts/%EC%8B%A4%ED%8C%A8/">실패</a>
     </li>
     <li><strong>The Logos YouTube (<code>@thelogos_dev</code>):</strong>
-      <a href="https://youtu.be/2eeozZX44Pk" target="_blank" rel="noopener">AI가 똑똑해질수록 우리가 같이 무너지는 이유 (16분 본편 · KR v2)</a> ·
-      <a href="https://youtu.be/Dq9UZx_BNJM" target="_blank" rel="noopener">Why Smarter AI Makes Us All Crash Together (13-min Documentary · EN v2)</a> ·
+      <a href="https://youtu.be/IFvqbqlhPeI" target="_blank" rel="noopener">AI가 똑똑해질수록 우리가 같이 무너지는 이유 (16분 본편 · KR v2)</a> ·
+      <a href="https://youtu.be/rt1M9isBzGc" target="_blank" rel="noopener">Why Smarter AI Makes Us All Crash Together (13-min Documentary · EN v2)</a> ·
       <a href="https://youtube.com/shorts/mdI0IwQVXfc" target="_blank" rel="noopener">KR Shorts #1</a> ·
       <a href="https://youtube.com/shorts/ZDu8zK0nrXg" target="_blank" rel="noopener">KR Shorts #2</a> ·
       <a href="https://youtube.com/shorts/lvpPf8qTKxw" target="_blank" rel="noopener">EN Shorts #1 (0% Error Ant Mill)</a> ·
@@ -70,7 +70,7 @@ citation_language = "ko"
 
 <h2 id="video-essay">심층 다큐멘터리 (16분): AI가 똑똑해질수록 우리가 같이 무너지는 이유</h2>
 
-{{< youtube id="2eeozZX44Pk" title="AI가 똑똑해질수록 우리가 같이 무너지는 이유 — 2007년 월스트리트 25시그마 미스터리" >}}
+{{< youtube id="IFvqbqlhPeI" title="AI가 똑똑해질수록 우리가 같이 무너지는 이유 — 2007년 월스트리트 25시그마 미스터리" >}}
 
 <h2 id="simulator">인터랙티브 시뮬레이터: 양자 산란(탐색 오류) vs. 레이저형 경로 고착</h2>
 
