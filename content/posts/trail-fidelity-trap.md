@@ -36,9 +36,9 @@ citation_language = "ko"
       <a href="/posts/%EC%8B%A4%ED%8C%A8/">실패</a>
     </li>
     <li><strong>The Logos YouTube (<code>@thelogos_dev</code>):</strong>
-      <a href="https://youtu.be/aSvE5YPtC1A" target="_blank" rel="noopener">심층 다큐멘터리 본편 (20분 14초, 3Blue1Brown×Veritasium 스타일)</a> ·
-      <a href="https://youtube.com/shorts/BDUn6YYpxTs" target="_blank" rel="noopener">Shorts #1 (양자 산란 역설)</a> ·
-      <a href="https://youtube.com/shorts/9dCI1OV-GCg" target="_blank" rel="noopener">Shorts #2 (나폴레옹 시계열 함정)</a>
+      <a href="https://youtu.be/5D17ll9IIMI" target="_blank" rel="noopener">AI가 똑똑해질수록 인류가 같이 무너지는 이유 (20분 본편)</a> ·
+      <a href="https://youtube.com/shorts/mdI0IwQVXfc" target="_blank" rel="noopener">Shorts #1 (AI가 100% 정답만 쫓을 때)</a> ·
+      <a href="https://youtube.com/shorts/ZDu8zK0nrXg" target="_blank" rel="noopener">Shorts #2 (AI가 미래를 최적화할 수 없는 이유)</a>
     </li>
     <li><strong>여백의 노트 SNS 카드뉴스 (<code>@yeobaek_note0</code>):</strong>
       <a href="https://www.instagram.com/p/Dg-Sc-tD_N-/" target="_blank" rel="noopener">Instagram (7장 캐러셀)</a> ·
@@ -49,9 +49,9 @@ citation_language = "ko"
   </ul>
 </div>
 
-<h2 id="video-essay">심층 다큐멘터리 (20분): 파인만 양자 산란에서 나폴레옹과 AI 수렴 함정까지</h2>
+<h2 id="video-essay">심층 다큐멘터리 (20분): AI가 똑똑해질수록 인류가 같이 무너지는 이유</h2>
 
-{{< youtube id="aSvE5YPtC1A" title="완벽한 직선은 왜 무너지는가 — 파인만 양자 산란에서 나폴레옹과 AI 수렴 함정까지" >}}
+{{< youtube id="5D17ll9IIMI" title="AI가 똑똑해질수록 인류가 같이 무너지는 이유 — 파인만 양자 산란과 초강력 페로몬의 역설" >}}
 
 <h2 id="simulator">인터랙티브 시뮬레이터: 양자 산란(탐색 오류) vs. 레이저형 경로 고착</h2>
 
