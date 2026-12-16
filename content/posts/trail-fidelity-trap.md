@@ -48,8 +48,22 @@ citation_language = "ko"
       <a href="https://www.threads.com/@yeobaek_note0/post/Dg-SiDuCcDU" target="_blank" rel="noopener">Threads (3연속 스레드)</a> ·
       <a href="https://x.com/yeobaek_note0/status/2132851865712775307" target="_blank" rel="noopener">X (트위터)</a>
     </li>
-    <li><strong>테마 음원:</strong> 「어긋난 빛이 여는 문」 (저자 최종 테이크 확정 직후 상단/하단 오디오 플레이어 연결)</li>
+    <li><strong>테마 음원:</strong> <a href="#theme-song">「어긋난 빛이 여는 문」 (Take B · 바로 듣기)</a> · <a href="https://suno.com/song/d93d6714-19e6-4e27-9267-c78c447b017e" target="_blank" rel="noopener">Suno 원곡</a></li>
   </ul>
+</div>
+
+<div id="theme-song" class="my-6 p-5 rounded-xl border border-indigo-200/80 dark:border-indigo-800/70 bg-gradient-to-r from-indigo-50/80 via-slate-50/80 to-amber-50/70 dark:from-slate-800/90 dark:via-slate-800/80 dark:to-indigo-950/60">
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+    <div>
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Official Theme Song · The Trail-Fidelity Trap</div>
+      <div class="text-base font-bold text-slate-900 dark:text-slate-100">「어긋난 빛이 여는 문」 (Take B)</div>
+    </div>
+    <a href="https://suno.com/song/d93d6714-19e6-4e27-9267-c78c447b017e" target="_blank" rel="noopener" class="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline">Suno에서 열기 ↗</a>
+  </div>
+  <p class="text-xs md:text-sm text-slate-600 dark:text-slate-300 mb-3">논문을 읽거나 시뮬레이터를 조작하면서 함께 감상할 수 있는 공식 테마곡입니다. 완벽한 직선 대신 어긋난 산란과 여백이 내일의 문을 연다는 주제를 담았습니다.</p>
+  <audio controls preload="metadata" class="w-full" src="/audio/trail-fidelity-theme-b.mp3">
+    브라우저가 오디오 재생을 지원하지 않습니다. <a href="/audio/trail-fidelity-theme-b.mp3">MP3 직접 다운로드</a>
+  </audio>
 </div>
 
 <h2 id="video-essay">심층 다큐멘터리 (20분): AI가 똑똑해질수록 인류가 같이 무너지는 이유</h2>
