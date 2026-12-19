@@ -11,10 +11,20 @@
     src="https://plausible.io/js/script.js"></script>
 {{ end }}
 
-<!-- Busuanzi Visitor Counter -->
+<!-- Busuanzi Visitor Counter (hidden unless populated) -->
 <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<div style="text-align: center; font-size: 12px; margin: 20px 0 10px 0; opacity: 0.7; font-family: sans-serif;">
+<div id="busuanzi-wrap" hidden style="text-align: center; font-size: 12px; margin: 12px 0 24px 0; opacity: 0.7; font-family: sans-serif;">
     <span id="busuanzi_container_site_pv">Total Views: <span id="busuanzi_value_site_pv"></span></span>
     &nbsp;|&nbsp;
     <span id="busuanzi_container_site_uv">Visitors: <span id="busuanzi_value_site_uv"></span></span>
 </div>
+<script>
+    (function () {
+        var wrap = document.getElementById('busuanzi-wrap');
+        var pv = document.getElementById('busuanzi_value_site_pv');
+        if (!wrap || !pv) return;
+        new MutationObserver(function () {
+            if (pv.textContent.trim()) wrap.hidden = false;
+        }).observe(pv, { childList: true, characterData: true, subtree: true });
+    })();
+</script>

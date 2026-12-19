@@ -116,7 +116,10 @@
 
         <div class="header-container">
             <div class="article-category">
-                <span class="category-badge">{{ $categoryName }}</span>
+                <span class="category-badge">
+                    <span class="category-dot" aria-hidden="true"></span>
+                    {{ $categoryName }}
+                </span>
             </div>
 
             <h1 class="article-title" itemprop="headline">{{ .Title }}</h1>
@@ -125,7 +128,7 @@
             <p class="article-dek">{{ $description }}</p>
             {{- end }}
 
-            {{ with .Params.audio }}<p><a data-play-track="{{ . }}" href="{{ . }}">함께 듣기 · {{ $.Params.audio_title }}</a></p>{{ end }}
+            {{ with .Params.audio }}<p class="article-audio-wrap"><a class="article-audio-cta" data-play-track="{{ . }}" href="{{ . }}"><i data-lucide="headphones" class="w-4 h-4" aria-hidden="true"></i><span>함께 듣기 · {{ $.Params.audio_title | default "오디오" }}</span></a></p>{{ end }}
             <div class="article-meta">
                 <div class="author-info">
                     <span class="author-avatar" aria-hidden="true">L</span>
@@ -175,11 +178,7 @@
             <a href="{{ .RelPermalink }}" class="related-post-card">
                 <span class="related-post-date">{{ .Date.Format "2006.01.02" }}</span>
                 <h3 class="related-post-title">{{ .Title }}</h3>
-                {{- with .Description -}}
-                <p class="related-post-excerpt">{{ . | truncate 90 }}</p>
-                {{- else -}}
-                <p class="related-post-excerpt">{{ .Summary | plainify | truncate 90 }}</p>
-                {{- end -}}
+                <p class="related-post-excerpt">{{ partial "card-description.html" . | truncate 100 }}</p>
             </a>
             {{- end -}}
         </div>

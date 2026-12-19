@@ -1,32 +1,42 @@
 {{- /* Global Partial: Header */}}
+{{- $isHome := .IsHome -}}
+{{- $isPosts := eq .Section "posts" -}}
+{{- $isAbout := eq .RelPermalink "/about/" -}}
+{{- $isNetwork := eq .RelPermalink "/network/" -}}
 <header
-    class="header fixed top-0 left-0 z-[20000] w-full bg-white dark:bg-[#101622] border-b border-gray-200 dark:border-white/10 shadow-md transition-colors duration-300">
+    class="header fixed top-0 left-0 z-[20000] w-full transition-colors duration-300">
     <div class="nav w-full max-w-[1280px] mx-auto px-6 h-16 flex items-center justify-between">
         <!-- Logo -->
         <div class="flex items-center gap-3">
             <a href="{{ "" | absLangURL }}"
-                class="flex items-center gap-3 text-white drop-shadow-md decoration-transparent">
-                <span class="material-symbols-outlined text-[28px] text-design-primary">all_inclusive</span>
-                <h2 class="text-gray-900 dark:text-white text-xl font-bold tracking-tight drop-shadow-sm">THE LOGOS</h2>
+                class="flex items-center gap-2.5 decoration-transparent">
+                <span class="material-symbols-outlined text-[26px] brand-mark" aria-hidden="true">all_inclusive</span>
+                <h2 class="text-gray-900 dark:text-white text-xl font-bold tracking-tight">THE LOGOS</h2>
             </a>
         </div>
 
         <!-- Desktop Nav -->
-        <nav id="menu" class="hidden md:flex items-center gap-8">
-            <a class="text-sm font-medium hover:text-design-primary transition-colors text-gray-700 dark:text-gray-300 drop-shadow-sm"
-                href="{{ "" | absLangURL }}">홈</a>
-            <a class="text-sm font-medium hover:text-design-primary transition-colors text-gray-700 dark:text-gray-300 drop-shadow-sm"
-                href="{{ "posts/" | absLangURL }}">전체 글</a>
-            <a class="text-sm font-medium hover:text-design-primary transition-colors text-gray-700 dark:text-gray-300 drop-shadow-sm"
-                href="{{ "about/" | absLangURL }}">소개</a>
-        <a href="/yeobaek/">여백</a></nav>
+        <nav id="menu" class="hidden md:flex items-center gap-7" aria-label="주 메뉴">
+            <a class="text-sm font-medium transition-colors"
+                href="{{ "" | absLangURL }}"{{ if $isHome }} aria-current="page"{{ end }}>홈</a>
+            <a class="text-sm font-medium transition-colors"
+                href="{{ "posts/" | absLangURL }}"{{ if $isPosts }} aria-current="page"{{ end }}>전체 글</a>
+            <a class="text-sm font-medium transition-colors"
+                href="{{ "about/" | absLangURL }}"{{ if $isAbout }} aria-current="page"{{ end }}>소개</a>
+            <a class="text-sm font-medium transition-colors"
+                href="/yeobaek/">여백</a>
+        </nav>
 
         <!-- Right Side Actions -->
-        <div class="flex items-center gap-4">
-            <button type="button" id="find-open" aria-haspopup="dialog">검색</button>
+        <div class="flex items-center gap-3">
+            <button type="button" id="find-open" aria-haspopup="dialog" aria-label="글 빠른 찾기 열기">
+                <i data-lucide="search" class="w-4 h-4" aria-hidden="true"></i>
+                <span>검색</span>
+                <kbd class="find-kbd">⌘K</kbd>
+            </button>
             <!-- Theme Toggle -->
             <button id="theme-toggle"
-                class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-700 dark:text-white"
+                class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-gray-700 dark:text-white"
                 aria-label="테마 변경">
                 <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -48,21 +58,21 @@
             </button>
 
             <!-- Network Button - Desktop only -->
-            <a id="network-btn" href="{{ "network/" | absLangURL }}"
-                class="hidden md:flex bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-white text-sm font-bold h-9 px-4 rounded-lg items-center justify-center transition-all border border-gray-200 dark:border-white/10">
+            <a id="network-btn" href="{{ "network/" | absLangURL }}"{{ if $isNetwork }} aria-current="page"{{ end }}
+                class="hidden md:flex text-sm font-semibold h-9 px-3.5 rounded-lg items-center justify-center transition-all border">
                 지식지도
             </a>
 
             <!-- Subscribe Button - Desktop only -->
             <button id="subscribe-btn"
                 onclick="const el = document.getElementById('subscribe'); if(el) { el.scrollIntoView({behavior:'smooth'}); } else { window.location.href='/#subscribe'; }"
-                class="hidden md:flex bg-design-primary hover:bg-design-primary/90 text-white text-sm font-bold h-9 px-5 rounded-lg items-center justify-center transition-all shadow-lg shadow-design-primary/30 active:scale-95 border-none cursor-pointer">
+                class="hidden md:flex text-sm font-semibold h-9 px-4 rounded-lg items-center justify-center transition-all cursor-pointer">
                 구독
             </button>
 
             <!-- Mobile Menu Toggle Button -->
             <button id="mobile-menu-toggle"
-                class="mobile-menu-toggle p-2 rounded-lg md:hidden hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-700 dark:text-white"
+                class="mobile-menu-toggle p-2 rounded-lg md:hidden hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-gray-700 dark:text-white"
                 type="button" aria-label="메뉴 열기" aria-controls="mobile-menu" aria-expanded="false">
                 <span class="material-symbols-outlined" aria-hidden="true">menu</span>
                 <span class="mobile-menu-toggle__text">메뉴</span>
@@ -72,13 +82,13 @@
 
     <!-- Mobile Navigation Menu -->
     <div id="mobile-menu"
-        class="hidden md:hidden flex-col bg-white dark:bg-design-background-dark border-t border-gray-100 dark:border-white/5 py-4 px-6 gap-4"
+        class="hidden md:hidden flex-col py-4 px-6 gap-3"
         aria-hidden="true">
-        <a class="text-base font-medium text-gray-700 dark:text-gray-300" href="{{ "" | absLangURL }}">홈</a>
-        <a class="text-base font-medium text-gray-700 dark:text-gray-300" href="{{ "posts/" | absLangURL }}">전체 글</a>
-        <a class="text-base font-medium text-gray-700 dark:text-gray-300" href="{{ "about/" | absLangURL }}">소개</a>
-        <a class="text-base font-medium text-gray-700 dark:text-gray-300" href="{{ "network/" | absLangURL }}">지식지도</a>
-        <a href="/yeobaek/">여백 꿈 노트</a>
+        <a class="text-base font-medium" href="{{ "" | absLangURL }}"{{ if $isHome }} aria-current="page"{{ end }}>홈</a>
+        <a class="text-base font-medium" href="{{ "posts/" | absLangURL }}"{{ if $isPosts }} aria-current="page"{{ end }}>전체 글</a>
+        <a class="text-base font-medium" href="{{ "about/" | absLangURL }}"{{ if $isAbout }} aria-current="page"{{ end }}>소개</a>
+        <a class="text-base font-medium" href="{{ "network/" | absLangURL }}"{{ if $isNetwork }} aria-current="page"{{ end }}>지식지도</a>
+        <a class="text-base font-medium" href="/yeobaek/">여백 꿈 노트</a>
     </div>
 </header>
 {{ partialCached "find-dialog.html" . }}

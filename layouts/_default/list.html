@@ -74,7 +74,15 @@
         {{- end }}
     </nav>
 
-    <div class="archive-results"><p id="archive-count" role="status">전체 {{ len $posts }}편</p>
+    <div class="archive-results">
+    <div class="archive-toolbar">
+        <p id="archive-count" role="status">전체 {{ len $posts }}편</p>
+        <div class="archive-format-chips" role="group" aria-label="형식 필터">
+            <button type="button" class="archive-chip is-active" data-format="all" aria-pressed="true">전체 형식</button>
+            <button type="button" class="archive-chip" data-format="audio" aria-pressed="false">오디오 포함</button>
+            <button type="button" class="archive-chip" data-format="interactive" aria-pressed="false">인터랙티브</button>
+        </div>
+    </div>
     <div class="archive-grid timeline-items" aria-live="polite">
         {{- range $posts }}
         {{- $category := "other" -}}
@@ -84,21 +92,31 @@
         {{- $catData := index $.Site.Data.categories $category -}}
         {{- $detail := index $categoryDetails $category -}}
         {{- $catName := $category | humanize -}}
-        {{- $catColor := "#7d8794" -}}
+        {{- $catColor := "#7c5e27" -}}
         {{- if $catData -}}
         {{- $catName = $catData.name -}}
         {{- $catColor = $catData.color -}}
+        {{- end -}}
+        {{- $allCats := "other" -}}
+        {{- with .Params.categories -}}
+        {{- $allCats = delimit . "," | lower -}}
         {{- end -}}
         {{- $tagText := "" -}}
         {{- with .Params.tags -}}{{- $tagText = delimit . " " -}}{{- end -}}
         {{- $hasAiSummary := in .RawContent "ai_summary" -}}
         {{- $hasInteractive := in .RawContent "interactiveframe" -}}
+        {{- $hasAudio := ne (.Params.audio | default "") "" -}}
         <article class="archive-card timeline-item" data-category="{{ $category }}"
+            data-categories="{{ $allCats }}"
+            data-audio="{{ if $hasAudio }}1{{ else }}0{{ end }}"
+            data-interactive="{{ if $hasInteractive }}1{{ else }}0{{ end }}"
             data-search="{{ printf "%s %s %s %s" .Title (partial "card-description.html" .) $tagText $catName | lower | htmlEscape }}"
             style="--cat-color: {{ $catColor }};">
-            <div class="archive-card__topline"></div>
             <div class="archive-card__meta">
-                <span class="archive-card__category">{{ $catName }}</span>
+                <span class="archive-card__category">
+                    <span class="archive-card__dot" aria-hidden="true"></span>
+                    {{ $catName }}
+                </span>
                 <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
             </div>
             <h2 class="archive-card__title">
@@ -106,19 +124,22 @@
             </h2>
             <p class="archive-card__summary">{{ partial "card-description.html" . }}</p>
 
-            <div class="archive-card__signals" aria-label="Article signals">
-                {{- if $hasAiSummary -}}<span>AI 요약</span>{{- end -}}
-                {{- if $hasInteractive -}}<span>인터랙티브</span>{{- end -}}
-                <span>{{ with .Params.experience_minutes }}체험 약 {{ . }}분{{ else }}읽기 {{ .ReadingTime }}분{{ end }}</span>
-            </div>
+            <div class="archive-card__foot">
+                <div class="archive-card__signals" aria-label="Article signals">
+                    {{- if $hasAudio -}}<span class="archive-pill">오디오</span>{{- end -}}
+                    {{- if $hasInteractive -}}<span class="archive-pill">인터랙티브</span>{{- end -}}
+                    {{- if $hasAiSummary -}}<span class="archive-pill">AI 요약</span>{{- end -}}
+                    <span class="archive-readtime">{{ with .Params.experience_minutes }}체험 약 {{ . }}분{{ else }}읽기 {{ .ReadingTime }}분{{ end }}</span>
+                </div>
 
-            {{- with .Params.tags }}
-            <div class="archive-card__tags">
-                {{- range first 3 . }}
-                <span>#{{ . }}</span>
+                {{- with .Params.tags }}
+                <div class="archive-card__tags">
+                    {{- range first 2 . }}
+                    <span>#{{ . }}</span>
+                    {{- end }}
+                </div>
                 {{- end }}
             </div>
-            {{- end }}
         </article>
         {{- end }}
     </div>
@@ -132,6 +153,7 @@
 <script>
     (function () {
         const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+        const formatBtns = Array.from(document.querySelectorAll('.archive-chip'));
         const searchInput = document.getElementById('search-input');
         const searchClear = document.getElementById('search-clear');
         const resetBtn = document.getElementById('archive-reset');
@@ -141,6 +163,7 @@
         if (!filterBtns.length || !items.length) return;
 
         let currentFilter = 'all';
+        let currentFormat = 'all';
         let currentQuery = '';
 
         function normalize(value) {
@@ -150,13 +173,18 @@
         function applyState() {
             let visibleCount = 0;
             items.forEach((item) => {
-                const matchesCategory = currentFilter === 'all' || item.dataset.category === currentFilter;
+                const cats = (item.dataset.categories || item.dataset.category || '').split(',');
+                const matchesCategory = currentFilter === 'all' || cats.includes(currentFilter);
+                const matchesFormat = currentFormat === 'all'
+                    || (currentFormat === 'audio' && item.dataset.audio === '1')
+                    || (currentFormat === 'interactive' && item.dataset.interactive === '1');
                 const matchesSearch = !currentQuery || normalize(item.dataset.search).includes(currentQuery);
-                const show = matchesCategory && matchesSearch;
+                const show = matchesCategory && matchesFormat && matchesSearch;
                 item.hidden = !show;
                 if (show) visibleCount += 1;
             });
-            document.getElementById('archive-count').textContent = '검색 결과 ' + visibleCount + '편';
+            const countEl = document.getElementById('archive-count');
+            if (countEl) countEl.textContent = '검색 결과 ' + visibleCount + '편';
             if (emptyState) emptyState.hidden = visibleCount !== 0;
         }
 
@@ -178,17 +206,31 @@
             applyState();
         }
 
+        function setFormat(format) {
+            currentFormat = format;
+            formatBtns.forEach((btn) => {
+                const active = (btn.dataset.format || 'all') === format;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-pressed', String(active));
+            });
+            applyState();
+        }
+
         filterBtns.forEach((btn) => {
             btn.addEventListener('click', () => setCategory(btn.dataset.category || 'all', true));
+        });
+
+        formatBtns.forEach((btn) => {
+            btn.addEventListener('click', () => setFormat(btn.dataset.format || 'all'));
         });
 
         if (searchInput) {
             searchInput.addEventListener('input', () => {
                 currentQuery = normalize(searchInput.value);
                 const address = new URL(location.href);
-                if (currentQuery) address.searchParams.set('q',searchInput.value.trim());
+                if (currentQuery) address.searchParams.set('q', searchInput.value.trim());
                 else address.searchParams.delete('q');
-                history.replaceState(history.state,'',address);
+                history.replaceState(history.state, '', address);
                 if (searchClear) searchClear.hidden = currentQuery.length === 0;
                 applyState();
             });
@@ -209,11 +251,12 @@
                 if (searchInput) { searchInput.value = ''; searchInput.dispatchEvent(new Event('input')); }
                 currentQuery = '';
                 if (searchClear) searchClear.hidden = true;
+                setFormat('all');
                 setCategory('all', true);
             });
         }
 
-        setCategory('all',false);
+        setCategory('all', false);
         const params = new URLSearchParams(window.location.search);
         const initialCategory = params.get('category');
         if (initialCategory && filterBtns.some((btn) => btn.dataset.category === initialCategory)) {

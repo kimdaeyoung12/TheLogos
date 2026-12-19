@@ -26,7 +26,7 @@
 -}}
 {{- $categoryData := index .Site.Data.categories $category -}}
 {{- $categoryName := cond $isPost ($category | humanize) "The Logos" -}}
-{{- $categoryColor := "#0f6b5f" -}}
+{{- $categoryColor := "#8a6627" -}}
 {{- if $categoryData -}}
 {{- $categoryName = $categoryData.name -}}
 {{- $categoryColor = $categoryData.color -}}
@@ -76,7 +76,7 @@
     <header class="article-header">
         <nav class="breadcrumb" aria-label="Breadcrumb">
             <ol class="breadcrumb-list">
-                <li class="breadcrumb-item"><a href="{{ "/" | absURL }}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{{ "/" | absURL }}">홈</a></li>
                 {{- with .CurrentSection }}
                 {{- if and .Title (ne .Title $.Site.Title) }}
                 <li class="breadcrumb-item">

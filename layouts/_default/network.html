@@ -49,17 +49,17 @@
 
 <style>
     .graph-section {
-        --network-bg: #f4f7fb;
-        --network-ink: #172033;
-        --network-muted: #526175;
-        --network-line: rgba(23, 32, 51, 0.16);
-        --network-surface: rgba(255, 255, 255, 0.86);
-        --network-surface-strong: rgba(255, 255, 255, 0.96);
-        --network-accent: #0f6b5f;
-        --network-graph-link: #5d7288;
-        --network-node-post: #264761;
-        --network-node-tag: #708da5;
-        --network-node-default: #172033;
+        --network-bg: var(--folio-paper, #faf8f3);
+        --network-ink: var(--folio-ink, #16202e);
+        --network-muted: var(--folio-muted, #526071);
+        --network-line: var(--folio-line, #ddd8cc);
+        --network-surface: rgba(255, 255, 255, 0.9);
+        --network-surface-strong: rgba(255, 255, 255, 0.98);
+        --network-accent: var(--folio-gold, #8a6627);
+        --network-graph-link: #64748b;
+        --network-node-post: #16202e;
+        --network-node-tag: #7a8899;
+        --network-node-default: #16202e;
         --network-error: #b42318;
         background: var(--network-bg);
         height: calc(100vh - 64px);
@@ -70,17 +70,17 @@
     }
 
     .dark .graph-section {
-        --network-bg: #07111f;
-        --network-ink: #f4f0e8;
-        --network-muted: #b4bbc8;
-        --network-line: rgba(244, 240, 232, 0.14);
-        --network-surface: rgba(13, 15, 18, 0.82);
-        --network-surface-strong: rgba(13, 15, 18, 0.92);
-        --network-accent: #5dd4c2;
-        --network-graph-link: #94a3b8;
-        --network-node-post: #e2e8f0;
+        --network-bg: var(--folio-paper, #0c131f);
+        --network-ink: var(--folio-ink, #f4efe2);
+        --network-muted: var(--folio-muted, #9eb0c4);
+        --network-line: var(--folio-line, #253349);
+        --network-surface: rgba(19, 29, 45, 0.88);
+        --network-surface-strong: rgba(19, 29, 45, 0.96);
+        --network-accent: var(--folio-gold, #e0c283);
+        --network-graph-link: #64748b;
+        --network-node-post: #f4efe2;
         --network-node-tag: #475569;
-        --network-node-default: #ffffff;
+        --network-node-default: #f4efe2;
         --network-error: #f87171;
     }
 
@@ -111,11 +111,11 @@
 
     .network-heading h1 {
         color: var(--network-ink);
-        font-family: "Noto Serif", Georgia, serif;
-        font-size: 2.35rem;
-        font-weight: 900;
-        letter-spacing: 0;
-        line-height: 1.05;
+        font-family: "Noto Serif KR", Georgia, serif;
+        font-size: clamp(1.8rem, 3.2vw, 2.45rem);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.18;
         margin: 0;
     }
 

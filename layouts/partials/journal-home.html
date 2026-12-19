@@ -1,14 +1,401 @@
 {{ $issue := site.Data.journal }}
-{{ $seen := slice $issue.feature }}
+{{ $allPosts := (where site.RegularPages "Section" "posts").ByLastmod.Reverse }}
+{{ $categoryOrder := slice "religion" "philosophy" "engineering" "writing" }}
+{{ $interactiveCount := 0 }}
+{{ $audioCount := 0 }}
+{{ range $allPosts }}
+  {{ if in .RawContent "interactiveframe" }}{{ $interactiveCount = add $interactiveCount 1 }}{{ end }}
+  {{ if ne (.Params.audio | default "") "" }}{{ $audioCount = add $audioCount 1 }}{{ end }}
+{{ end }}
+
 <div class="journal">
-<section class="j-cover"><div><p class="j-label">The Logos · 지식 저널</p><h1>세계의 원리를 읽고,<br>삶의 의미를 묻습니다.</h1><p>신앙에 뿌리를 둔 엔지니어의 시선으로<br>신학·철학·과학·공학을 연결합니다.</p>
-<div class="j-links"><a href="#feature">처음 읽을 글 ↓</a><a href="/posts/">전체 글 보기 →</a></div></div>
-<figure class="j-original"><img src="/images/og-default.png" alt="황금빛 매듭 문양과 ‘지식의 통섭’이 새겨진 The Logos 원본 표지" width="1024" height="1024" fetchpriority="high"></figure></section>
-<nav class="issue-nav" aria-label="홈에서 탐색"><a href="#feature">이번 특집</a><a href="#paths">질문별 읽기</a><a href="#recent">최근 글</a><a href="#projects">프로젝트</a></nav>
-{{ with site.GetPage (printf "/posts/%s" $issue.feature) }}
-<article id="feature" class="j-feature"><div><p class="j-label">글과 음악 · Room to Return</p><h2><a href="{{ .RelPermalink }}">{{ $issue.question }}</a></h2></div><div><p>{{ partial "card-description.html" . }}</p><div class="j-links"><a href="{{ .RelPermalink }}">글 읽기</a><a href="{{ $issue.video }}">영상 보기 ↗</a><a href="{{ .Params.audio }}" data-play-track="{{ .Params.audio }}">음악 듣기 ▷</a></div></div></article>{{ end }}
-<section class="j-section" id="paths"><h2>질문을 따라 읽기</h2><div class="j-paths">{{ range $issue.paths }}{{ $path := . }}<article><h3>{{ .question }}</h3>{{ range $i,$key := .posts }}{{ $seen = $seen | append $key }}{{ with site.GetPage (printf "/posts/%s" $key) }}{{ if eq $i 1 }}<details><summary>이어 읽을 두 편</summary>{{ end }}<p><a href="{{ .RelPermalink }}">{{ .Title }}</a><small>{{ index $path.reasons $i }}</small></p>{{ if eq $i 2 }}</details>{{ end }}{{ end }}{{ end }}</article>{{ end }}</div></section>
-<section class="j-section" id="recent"><h2>최근 글</h2>{{ $recent := slice }}{{ range (where site.RegularPages "Section" "posts").ByLastmod.Reverse }}{{ if not (in $seen .File.ContentBaseName) }}{{ $recent = $recent | append . }}{{ end }}{{ end }}
-{{ range first 4 $recent }}<article class="j-row"><div><small>{{ with .Params.categories }}{{ with index site.Data.categories (index . 0) }}{{ .name }} · {{ end }}{{ end }}{{ if in .RawContent "interactiveframe" }}인터랙티브 해설{{ else }}글{{ end }}</small><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ partial "card-description.html" . }}</p></div><small>{{ if gt .Lastmod.Unix .Date.Unix }}수정 {{ .Lastmod.Format "2006.01.02" }}{{ else }}발행 {{ .Date.Format "2006.01.02" }}{{ end }}</small></article>{{ end }}</section>
-<section class="j-section" id="projects"><h2>글 밖에서 만나는 The Logos</h2><div class="j-projects"><div><img class="project-mark" src="/yeobaek/mark.png" alt="" width="48" height="48"><h3><a href="/yeobaek/">여백 · 꿈 노트 ↗</a></h3><p>내일 내디딜 작은 걸음을 적고, 사람들이 나눈 꿈을 주제별로 읽어 보세요.</p><a href="/yeobaek/#atlas">함께 나눈 꿈 보기 →</a></div><div><img class="project-mark" src="/christiandays-app/icon-192.png" alt="" width="48" height="48"><h3><a href="/christiandays-app/">ChristianDays ↗</a></h3><p>교회력의 절기를 따라 신앙의 시간을 되짚는 앱입니다.</p></div><div><h3><a href="/about/">작성자 소개 →</a></h3><p>기술과 신앙 사이에서 글을 쓰고 음악을 만듭니다.</p><a href="/network/">지식지도</a> · <a href="https://www.youtube.com/@thelogos_dev">유튜브</a> · <a href="/index.xml">RSS</a></div></div></section>
+  <!-- Open Editorial Masthead (Direction A · Luminous Editorial Motion) -->
+  <section class="j-masthead" aria-labelledby="journal-cover-title">
+    <div class="j-masthead__ambient" aria-hidden="true">
+      <span class="j-orb j-orb--gold"></span>
+      <span class="j-orb j-orb--sapphire"></span>
+      <span class="j-orbital-ring"></span>
+      <span class="j-orbital-ring j-orbital-ring--inner"></span>
+    </div>
+
+    <div class="j-masthead__copy">
+      <p class="j-label">The Logos · Knowledge Journal</p>
+      <h1 id="journal-cover-title">세계의 원리를 읽고,<br><span class="j-gold-shimmer">삶의 의미를 묻습니다.</span></h1>
+      <p class="j-masthead__lead">
+        신앙에 뿌리를 둔 엔지니어의 시선으로 신학·철학·과학·공학을 한 지면에서 연결합니다.
+        긴 글은 깊게, 개념은 선명하게, 연결은 빠르게 탐색할 수 있게 정리합니다.
+      </p>
+      <div class="j-links">
+        <a class="j-cta-primary" href="#recent">
+          <span>최신 아티클 읽기</span>
+          <i data-lucide="arrow-down" class="w-4 h-4" aria-hidden="true"></i>
+        </a>
+        <a class="j-cta-secondary" href="/posts/">
+          <span>전체 {{ len $allPosts }}편 아카이브</span>
+          <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+
+    <a class="j-masthead-card" href="/posts/" aria-label="전체 {{ len $allPosts }}편 아카이브 열기">
+      <span class="j-masthead-card__glare" aria-hidden="true"></span>
+      <div class="j-masthead-card__art">
+        <img src="/images/og-default.png" alt="황금빛 매듭 문양과 ‘지식의 통섭’이 새겨진 The Logos 원본 표지" width="1024" height="1024" fetchpriority="high" />
+      </div>
+      <div class="j-masthead-card__meta">
+        <div>
+          <strong>지식의 통섭 · <em data-count="{{ len $allPosts }}">{{ len $allPosts }}</em>편의 기록</strong>
+          <span>인터랙티브 <em data-count="{{ $interactiveCount }}">{{ $interactiveCount }}</em> · 오디오 <em data-count="{{ $audioCount }}">{{ $audioCount }}</em></span>
+        </div>
+        <span class="j-masthead-card__arrow" aria-hidden="true">
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </span>
+      </div>
+    </a>
+  </section>
+
+  <!-- Editorial Feature Spotlight -->
+  {{ with site.GetPage (printf "/posts/%s" $issue.feature) }}
+  <article id="feature" class="j-feature" aria-labelledby="feature-title">
+    <div class="j-feature__main">
+      <div class="j-feature__eyebrow-row">
+        <span class="j-pill j-pill--gold">이번 특집 · 글과 음악</span>
+        <span class="j-feature__date">{{ .Date.Format "2006.01.02" }}</span>
+      </div>
+      <h2 id="feature-title"><a href="{{ .RelPermalink }}">{{ $issue.question }}</a></h2>
+      <p class="j-feature__subtitle">{{ .Title }}</p>
+      <p class="j-feature__desc">{{ partial "card-description.html" . }}</p>
+      <div class="j-feature__actions">
+        <a class="j-btn j-btn--primary" href="{{ .RelPermalink }}">
+          <span>본문 읽기</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+        </a>
+        {{- if $issue.video }}
+        <a class="j-btn j-btn--ghost" href="{{ $issue.video }}" target="_blank" rel="noopener noreferrer">
+          <i data-lucide="play-circle" class="w-4 h-4" aria-hidden="true"></i>
+          <span>영상 보기</span>
+        </a>
+        {{- end }}
+        {{- if .Params.audio }}
+        <a class="j-btn j-btn--ghost" href="{{ .Params.audio }}" data-play-track="{{ .Params.audio }}">
+          <i data-lucide="headphones" class="w-4 h-4" aria-hidden="true"></i>
+          <span>음악 듣기</span>
+        </a>
+        {{- end }}
+      </div>
+    </div>
+    <a class="j-feature__media" href="{{ .RelPermalink }}" aria-hidden="true" tabindex="-1">
+      <img src="{{ .Params.image | default "/images/og-default.png" }}" alt="" loading="lazy" decoding="async" />
+    </a>
+  </article>
+  {{ end }}
+
+  <!-- Curated Archive Hub -->
+  <section class="j-section" id="recent" aria-labelledby="recent-title">
+    <div class="j-section__head j-section__head--split">
+      <div>
+        <p class="j-eyebrow">Archive</p>
+        <h2 id="recent-title">분야별로 살펴보는 최근 글</h2>
+      </div>
+      <div class="j-tabs" role="tablist" aria-label="분야별 글 필터">
+        <span class="j-tab-indicator" aria-hidden="true"></span>
+        <button type="button" class="j-tab is-active" role="tab" aria-selected="true" data-home-cat="all">
+          전체 <span class="j-tab__count">{{ len $allPosts }}</span>
+        </button>
+        {{- range $categoryOrder }}
+        {{- $catKey := . -}}
+        {{- $catData := index site.Data.categories $catKey -}}
+        {{- $catPosts := where $allPosts "Params.categories" "intersect" (slice $catKey) -}}
+        <button type="button" class="j-tab" role="tab" aria-selected="false" data-home-cat="{{ $catKey }}" style="--cat-color: {{ $catData.color | default "#8a6627" }};">
+          <span class="j-tab__dot" aria-hidden="true"></span>
+          {{ $catData.name }} <span class="j-tab__count">{{ len $catPosts }}</span>
+        </button>
+        {{- end }}
+      </div>
+    </div>
+
+    {{- /* Collect top 6 overall + top 6 per category without duplicates */ -}}
+    {{- $pool := slice -}}
+    {{- $poolKeys := slice -}}
+    {{- range first 6 $allPosts -}}
+      {{- $key := .RelPermalink -}}
+      {{- if not (in $poolKeys $key) -}}
+        {{- $pool = $pool | append . -}}
+        {{- $poolKeys = $poolKeys | append $key -}}
+      {{- end -}}
+    {{- end -}}
+    {{- range $categoryOrder -}}
+      {{- $catPosts := where $allPosts "Params.categories" "intersect" (slice .) -}}
+      {{- range first 6 $catPosts -}}
+        {{- $key := .RelPermalink -}}
+        {{- if not (in $poolKeys $key) -}}
+          {{- $pool = $pool | append . -}}
+          {{- $poolKeys = $poolKeys | append $key -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+
+    <div class="j-post-grid" id="home-post-grid">
+      {{- range $idx, $page := $pool }}
+      {{- $catKey := "other" -}}
+      {{- with .Params.categories -}}
+        {{- $catKey = index . 0 | lower -}}
+      {{- end -}}
+      {{- $allCats := "other" -}}
+      {{- with .Params.categories -}}
+        {{- $allCats = delimit . "," | lower -}}
+      {{- end -}}
+      {{- $catData := index site.Data.categories $catKey -}}
+      {{- $catName := $catKey | humanize -}}
+      {{- $catColor := "#8a6627" -}}
+      {{- if $catData -}}
+        {{- $catName = $catData.name -}}
+        {{- $catColor = $catData.color -}}
+      {{- end -}}
+      {{- $hasInteractive := in .RawContent "interactiveframe" -}}
+      {{- $hasAudio := ne (.Params.audio | default "") "" -}}
+      {{- $isTopSix := lt $idx 6 -}}
+      <article class="j-post-card" data-category="{{ $catKey }}" data-categories="{{ $allCats }}" data-all-index="{{ $idx }}"{{ if not $isTopSix }} hidden{{ end }} style="--cat-color: {{ $catColor }};">
+        <div class="j-post-card__meta">
+          <span class="j-post-card__cat">
+            <span class="j-post-card__dot" aria-hidden="true"></span>
+            {{ $catName }}
+          </span>
+          <time datetime="{{ .Lastmod.Format "2006-01-02" }}">
+            {{- if gt .Lastmod.Unix .Date.Unix -}}수정 {{ .Lastmod.Format "2006.01.02" }}{{- else -}}{{ .Date.Format "2006.01.02" }}{{- end -}}
+          </time>
+        </div>
+        <h3 class="j-post-card__title">
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </h3>
+        <p class="j-post-card__desc">{{ partial "card-description.html" . }}</p>
+        <div class="j-post-card__foot">
+          <div class="j-post-card__signals">
+            {{- if $hasAudio }}<span class="j-pill">오디오</span>{{ end -}}
+            {{- if $hasInteractive }}<span class="j-pill">인터랙티브</span>{{ end -}}
+            <span class="j-readtime">{{ with .Params.experience_minutes }}체험 약 {{ . }}분{{ else }}읽기 {{ .ReadingTime }}분{{ end }}</span>
+          </div>
+          <span class="j-post-card__arrow" aria-hidden="true">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </span>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+
+    <div class="j-recent-foot">
+      <a id="home-cat-more" class="j-btn j-btn--ghost" href="/posts/">
+        <span>전체 {{ len $allPosts }}편 더 보기</span>
+        <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Curated Tracks -->
+  <section class="j-section" id="paths" aria-labelledby="paths-title">
+    <div class="j-section__head">
+      <div>
+        <p class="j-eyebrow">Curated Tracks</p>
+        <h2 id="paths-title">질문을 따라 읽기</h2>
+      </div>
+      <a class="j-more-link" href="/network/">지식지도에서 보기 →</a>
+    </div>
+    <div class="j-paths">
+      {{ range $pi, $path := $issue.paths }}
+      <article class="j-path-card">
+        <div class="j-path-card__head">
+          <span class="j-path-num">0{{ add $pi 1 }}</span>
+          <h3>{{ .question }}</h3>
+        </div>
+        <ol class="j-path-list">
+          {{ range $i, $key := .posts }}
+          {{ with site.GetPage (printf "/posts/%s" $key) }}
+          <li>
+            <a href="{{ .RelPermalink }}">
+              <span>{{ add $i 1 }}. {{ .Title }}</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            </a>
+            <small>{{ index $path.reasons $i }}</small>
+          </li>
+          {{ end }}
+          {{ end }}
+        </ol>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+
+  <!-- Ecosystem / Companion Spaces -->
+  <section class="j-section" id="projects" aria-labelledby="projects-title">
+    <div class="j-section__head">
+      <div>
+        <p class="j-eyebrow">Ecosystem</p>
+        <h2 id="projects-title">글 밖에서 만나는 The Logos</h2>
+      </div>
+    </div>
+    <div class="j-projects">
+      <article class="j-project-card">
+        <div class="j-project-card__top">
+          <img class="project-mark" src="/yeobaek/mark.png" alt="" width="40" height="40" />
+          <span class="j-eyebrow">꿈 노트</span>
+        </div>
+        <h3><a href="/yeobaek/">여백 · 꿈 노트</a></h3>
+        <p>내일 내디딜 작은 걸음을 적고, 사람들이 나눈 꿈을 주제별로 읽어 보세요.</p>
+        <div class="j-project-card__links">
+          <a href="/yeobaek/#atlas">함께 나눈 꿈 보기 →</a>
+        </div>
+      </article>
+
+      <article class="j-project-card">
+        <div class="j-project-card__top">
+          <img class="project-mark" src="/christiandays-app/icon-192.png" alt="" width="40" height="40" />
+          <span class="j-eyebrow">웹 앱</span>
+        </div>
+        <h3><a href="/christiandays-app/">ChristianDays</a></h3>
+        <p>교회력의 절기를 따라 신앙의 시간을 되짚고 묵상을 이어가는 웹 앱입니다.</p>
+        <div class="j-project-card__links">
+          <a href="/christiandays-app/">앱 열기 →</a>
+        </div>
+      </article>
+
+      <article class="j-project-card">
+        <div class="j-project-card__top">
+          <span class="j-project-icon" aria-hidden="true">
+            <i data-lucide="compass" class="w-5 h-5"></i>
+          </span>
+          <span class="j-eyebrow">소개와 연결</span>
+        </div>
+        <h3><a href="/about/">작성자 소개 &amp; 지식지도</a></h3>
+        <p>기술과 신앙 사이에서 글을 쓰고 음악을 만듭니다. 전체 글의 연결망을 탐색해 보세요.</p>
+        <div class="j-project-card__links">
+          <a href="/network/">지식지도</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://www.youtube.com/@thelogos_dev" target="_blank" rel="noopener noreferrer">유튜브</a>
+          <span aria-hidden="true">·</span>
+          <a href="/index.xml">RSS</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Integrated Editorial Newsletter -->
+  <section id="subscribe" class="j-subscribe" aria-labelledby="subscribe-title">
+    <div class="j-subscribe__copy">
+      <p class="j-eyebrow">Newsletter</p>
+      <h2 id="subscribe-title">새 글을 이메일로 받아보세요.</h2>
+      <p>신학·철학·공학·산문에서 새로 쓴 연구 노트와 에세이를 조용히 보내드립니다.</p>
+    </div>
+    <div class="j-subscribe__form-wrap">
+      <form id="kit-form" class="j-subscribe__form" action="https://app.kit.com/forms/9062318/subscriptions"
+          method="post" data-sv-form="9062318" data-uid="5ede2cf68e">
+        <label class="sr-only" for="kit-email">이메일 주소</label>
+        <input id="kit-email" name="email_address" type="email" required placeholder="name@example.com" />
+        <button type="submit">구독하기</button>
+      </form>
+      <p id="kit-success" class="home-form-message home-form-message--success hidden">구독해주셔서 감사합니다.</p>
+      <p id="kit-error" class="home-form-message home-form-message--error hidden">구독 중 오류가 발생했습니다. 다시 시도해주세요.</p>
+    </div>
+  </section>
 </div>
+
+<script>
+  (function () {
+    function animateCards(nodes) {
+      if (!window.gsap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!nodes || !nodes.length) return;
+      window.gsap.fromTo(
+        nodes,
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.32, stagger: 0.04, ease: 'power2.out', clearProps: 'transform,opacity' }
+      );
+    }
+
+    function initHomeTabs() {
+      const tabs = Array.from(document.querySelectorAll('[data-home-cat]'));
+      const cards = Array.from(document.querySelectorAll('#home-post-grid .j-post-card'));
+      const moreLink = document.getElementById('home-cat-more');
+      if (!tabs.length || !cards.length) return;
+
+      const labels = {
+        all: '전체 {{ len $allPosts }}편 더 보기',
+        religion: '신학 글 모두 보기',
+        philosophy: '철학 글 모두 보기',
+        engineering: '공학 글 모두 보기',
+        writing: '산문 글 모두 보기'
+      };
+
+      function selectCategory(cat, animate) {
+        tabs.forEach(function (tab) {
+          const active = tab.dataset.homeCat === cat;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', String(active));
+        });
+
+        let shown = 0;
+        const visibleCards = [];
+        cards.forEach(function (card) {
+          const cats = (card.dataset.categories || card.dataset.category || '').split(',');
+          const match = cat === 'all' ? Number(card.dataset.allIndex) < 6 : cats.includes(cat) && shown < 6;
+          card.hidden = !match;
+          if (match) {
+            shown += 1;
+            visibleCards.push(card);
+          }
+        });
+
+        if (animate) animateCards(visibleCards);
+        window.dispatchEvent(new CustomEvent('home-tab-changed', { detail: { cat } }));
+
+        if (moreLink) {
+          moreLink.href = cat === 'all' ? '/posts/' : '/posts/?category=' + encodeURIComponent(cat);
+          const span = moreLink.querySelector('span');
+          if (span) span.textContent = labels[cat] || labels.all;
+        }
+      }
+
+      tabs.forEach(function (tab) {
+        if (tab.dataset.bound === 'true') return;
+        tab.dataset.bound = 'true';
+        tab.addEventListener('click', function () {
+          selectCategory(tab.dataset.homeCat || 'all', true);
+        });
+      });
+
+      const kitForm = document.getElementById('kit-form');
+      if (kitForm && kitForm.dataset.bound !== 'true') {
+        kitForm.dataset.bound = 'true';
+        kitForm.addEventListener('submit', async function (event) {
+          event.preventDefault();
+          const form = event.target;
+          const button = form.querySelector('button');
+          const originalText = button.textContent;
+          button.textContent = '보내는 중…';
+          button.disabled = true;
+          try {
+            const response = await fetch(form.action, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({ email_address: form.email_address.value })
+            });
+            if (!response.ok) throw new Error('Subscription failed');
+            document.getElementById('kit-success').classList.remove('hidden');
+            document.getElementById('kit-error').classList.add('hidden');
+            form.classList.add('hidden');
+          } catch (error) {
+            document.getElementById('kit-error').classList.remove('hidden');
+            button.textContent = originalText;
+            button.disabled = false;
+          }
+        });
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    initHomeTabs();
+    if (!window.__thelogosHomeBound) {
+      window.__thelogosHomeBound = true;
+      window.addEventListener('pageReady', initHomeTabs);
+    }
+  })();
+</script>

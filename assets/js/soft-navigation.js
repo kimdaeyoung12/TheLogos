@@ -77,6 +77,31 @@
         };
     }
 
+    function syncActiveNav(targetUrl) {
+        let pathname = window.location.pathname;
+        try {
+            pathname = new URL(targetUrl, window.location.href).pathname;
+        } catch (e) {}
+
+        document.querySelectorAll('#menu a, #network-btn, #mobile-menu a').forEach((link) => {
+            const href = link.getAttribute('href');
+            if (!href) return;
+            let linkPath = href;
+            try {
+                linkPath = new URL(href, window.location.origin).pathname;
+            } catch (e) {}
+            const isActive =
+                linkPath === '/'
+                    ? pathname === '/'
+                    : pathname === linkPath || pathname.startsWith(linkPath);
+            if (isActive) {
+                link.setAttribute('aria-current', 'page');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+    }
+
     /**
      * Perform soft navigation
      */
@@ -155,6 +180,7 @@
                     window.scrollTo(0, 0);
                 }
             }
+            syncActiveNav(targetUrl);
 
             window.dispatchEvent(new Event('articleContentReady'));
             await reinitializePageScripts();

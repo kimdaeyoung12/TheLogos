@@ -35,19 +35,34 @@
         return true;
     }
 
+    let activeTocCleanup = null;
+
     function initTableOfContents() {
-        const links = document.querySelectorAll('.toc-nav a[href]');
+        if (activeTocCleanup) {
+            activeTocCleanup();
+            activeTocCleanup = null;
+        }
+
+        const links = Array.from(document.querySelectorAll('.toc-nav a[href]'));
         if (!links.length) return;
 
+        const headingMap = [];
         links.forEach((link) => {
+            const href = link.getAttribute('href');
+            if (href && href.includes('#')) {
+                const hash = '#' + href.split('#').slice(1).join('#');
+                const target = findHashTarget(hash);
+                if (target) headingMap.push({ link, target });
+            }
+
             if (link.dataset.tocReady === 'true') return;
             link.dataset.tocReady = 'true';
 
             link.addEventListener('click', (event) => {
-                const href = link.getAttribute('href');
-                if (!href) return;
+                const rawHref = link.getAttribute('href');
+                if (!rawHref) return;
 
-                const url = new URL(href, window.location.href);
+                const url = new URL(rawHref, window.location.href);
                 const sameDocument =
                     url.origin === window.location.origin &&
                     url.pathname === window.location.pathname &&
@@ -60,6 +75,43 @@
                 scrollToHashTarget(url.hash);
             });
         });
+
+        function setActiveLink(activeLink) {
+            links.forEach((item) => {
+                const match = item === activeLink;
+                item.classList.toggle('is-active', match);
+                if (match) item.setAttribute('aria-current', 'location');
+                else item.removeAttribute('aria-current');
+            });
+        }
+
+        function updateActiveFromScroll() {
+            if (!headingMap.length) return;
+            const threshold = 132;
+            let current = headingMap[0].link;
+            for (const entry of headingMap) {
+                if (entry.target.getBoundingClientRect().top <= threshold) {
+                    current = entry.link;
+                } else {
+                    break;
+                }
+            }
+            setActiveLink(current);
+        }
+
+        let ticking = false;
+        const onScroll = () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+                updateActiveFromScroll();
+                ticking = false;
+            });
+        };
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        activeTocCleanup = () => window.removeEventListener('scroll', onScroll);
+        updateActiveFromScroll();
 
         if (window.location.hash) {
             requestAnimationFrame(() => {

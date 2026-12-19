@@ -4,7 +4,7 @@
 {{- $hasToc := and (not $hideToc) (in $toc "<a ") -}}
 <div id="three-canvas-container" aria-hidden="true"></div>
 
-<article class="article article--about" style="--cat-color: #0f6b5f;">
+<article class="article article--about" style="--cat-color: var(--folio-gold);">
     <header class="article-header">
         <nav class="breadcrumb" aria-label="Breadcrumb">
             <ol class="breadcrumb-list">
@@ -48,8 +48,8 @@
 
 {{- $single_css := resources.Get "css/single.css" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $single_css.Permalink }}" integrity="{{ $single_css.Data.Integrity }}">
-<link rel="stylesheet" href="/css/about-3d.css">
+<link rel="stylesheet" href="/css/about-3d.css?v=20261219">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="/js/about-3d.js"></script>
+<script src="/js/about-3d.js?v=20261219"></script>
 
 {{ end }}

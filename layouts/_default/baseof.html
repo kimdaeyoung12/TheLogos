@@ -21,28 +21,28 @@
     <style>
         /* Immediately apply dark background to prevent white flash while Tailwind CDN loads */
         html.dark body, html.dark {
-            background-color: #101622;
-            color: #ffffff;
+            background-color: #0c131f;
+            color: #f4efe2;
         }
         html:not(.dark) body, html:not(.dark) {
-            background-color: #f6f6f8;
-            color: #111827;
+            background-color: #faf8f3;
+            color: #16202e;
         }
         /* Dark mode header: ensure navbar is dark even before Tailwind CDN loads */
-        html.dark header {
-            background-color: rgba(16, 22, 34, 0.95) !important;
-            border-bottom-color: rgba(255, 255, 255, 0.05) !important;
+        html.dark body > header.header {
+            background-color: rgba(12, 19, 31, 0.94) !important;
+            border-bottom-color: #253349 !important;
         }
-        html:not(.dark) header {
-            background-color: rgba(255, 255, 255, 0.95) !important;
-            border-bottom-color: rgba(226, 232, 240, 1) !important;
+        html:not(.dark) body > header.header {
+            background-color: rgba(250, 248, 243, 0.94) !important;
+            border-bottom-color: #ddd8cc !important;
         }
         /* Ensure nav links are visible in dark mode */
-        html.dark header a, html.dark header button {
-            color: #ffffff;
+        html.dark body > header.header a, html.dark body > header.header button {
+            color: #f4efe2;
         }
-        html:not(.dark) header a, html:not(.dark) header button {
-            color: #111827;
+        html:not(.dark) body > header.header a, html:not(.dark) body > header.header button {
+            color: #16202e;
         }
     </style>
     {{- /* The html element is the single source of truth for the site theme. */}}
@@ -95,8 +95,12 @@
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
     <link
-        href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" crossorigin="anonymous" />
+    <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" crossorigin="anonymous"></script>
 
     {{- /* Global CSS for Stitch Design */}}
     <style>
@@ -207,6 +211,15 @@
 
     {{ $folio := resources.Get "css/editorial.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $folio.RelPermalink }}">
     <script src="/js/restore-nav.js" defer></script>
+    <script>
+        (function () {
+            function hydrateIcons() {
+                if (window.lucide) window.lucide.createIcons();
+            }
+            window.addEventListener('DOMContentLoaded', hydrateIcons);
+            window.addEventListener('pageReady', hydrateIcons);
+        })();
+    </script>
 </head>
 
 <body
@@ -231,6 +244,10 @@
     {{- /* Soft Navigation */}}
     {{- $soft_nav := resources.Get "js/soft-navigation.js" | fingerprint }}
     <script src="{{ $soft_nav.Permalink }}" integrity="{{ $soft_nav.Data.Integrity }}"></script>
+
+    {{- /* Cinematic Editorial Motion Engine */}}
+    {{- $motion_js := resources.Get "js/editorial-motion.js" | minify | fingerprint }}
+    <script defer src="{{ $motion_js.Permalink }}" integrity="{{ $motion_js.Data.Integrity }}"></script>
 
     {{- partial "extend_footer.html" . }}
 

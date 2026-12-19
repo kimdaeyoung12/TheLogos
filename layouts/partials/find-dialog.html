@@ -4,11 +4,23 @@
 {{ end }}
 {{ $index := resources.FromString "search/articles.json" ($entries | jsonify) | fingerprint }}
 <dialog id="find-dialog" class="find-dialog" data-index="{{ $index.RelPermalink }}" aria-labelledby="find-title">
-  <div class="find-head"><h2 id="find-title">글 빠른 찾기</h2><button type="button" data-close>닫기</button></div>
-  <label for="find-query">제목·주제·태그</label>
-  <input id="find-query" type="search" autocomplete="off" placeholder="예: 칼만 필터">
-  <p role="status" id="find-status"></p><ul id="find-results"></ul>
-  <a href="/posts/" id="find-archive">전체 글에서 찾기 →</a>
+  <div class="find-head">
+    <h2 id="find-title">글 빠른 찾기</h2>
+    <button type="button" class="find-close-btn" data-close>ESC</button>
+  </div>
+  <div class="find-dialog__top">
+    <i data-lucide="search" class="w-4 h-4" aria-hidden="true"></i>
+    <label class="sr-only" for="find-query">제목·주제·태그</label>
+    <input id="find-query" type="search" autocomplete="off" placeholder="제목, 주제, 태그로 바로 검색하세요... (예: 칼만 필터)">
+  </div>
+  <div class="find-dialog__body">
+    <p role="status" id="find-status"></p>
+    <ul id="find-results"></ul>
+  </div>
+  <div class="find-dialog__foot">
+    <span>↑↓ 이동 · Enter 열기 · ESC 닫기</span>
+    <a href="/posts/" id="find-archive">전체 글에서 찾기 →</a>
+  </div>
 </dialog>
 {{ $script := resources.Get "js/find.js" | js.Build (dict "minify" true) | fingerprint }}
 <script defer src="{{ $script.RelPermalink }}"></script>
