@@ -3,18 +3,19 @@ title = "경로 충실성의 함정: 양자 산란, 시계열 목표 변화, 그
 date = 2026-12-15T23:30:00+09:00
 draft = false
 slug = "trail-fidelity-trap"
-author = "Daeyoung Kim"
+author = "김대영 (Daeyoung Kim)"
 categories = ["engineering", "philosophy"]
 tags = ["양자 산란", "ENAQT", "경로 충실성의 함정", "인공지능 정렬", "시계열 목표 변화", "유발 하라리", "개미", "복잡계"]
 mentions = ["양자 산란", "레이저", "개미", "Collective Behavior", "유발 하라리", "나폴레옹", "클라우제비츠", "RLHF", "Large Language Model", "Temperature"]
-description = "양자전기역학과 광합성(ENAQT)에서 빛의 비효율적 산란이 오히려 탐색 효율을 낳는 역설에서 출발해, 유발 하라리『넥서스』의 나폴레옹 시계열 목표 변화와 잠언 6장 개미의 적응적 탐색 오류를 거쳐, AI 시대의 초강력 인공 페로몬이 낳는 금융·과학 수렴 취약성을 분석한 학제간 논문과 인터랙티브 시뮬레이터."
+description = "김대영(Daeyoung Kim) 저자의 학제간 논문 『경로 충실성의 함정(The Trail-Fidelity Trap)』 — 양자전기역학과 광합성(ENAQT)의 산란 효율, 유발 하라리『넥서스』의 나폴레옹 시계열 목표 변화, 잠언 6장 개미의 적응적 탐색 오류, AI 시대의 초강력 인공 페로몬이 낳는 수렴 취약성 분석과 인터랙티브 시뮬레이터."
 image = "/images/trail-fidelity-trap/fig1_ko.png"
 citation_title = "The Trail-Fidelity Trap: Quantum Scattering, Time-Varying Human Goals, and Convergent Fragility in the Age of AI"
 citation_author = "Kim, Daeyoung"
 citation_date = "2026/12/15"
 citation_pdf_url = "https://thelogos.dev/papers/The_Trail_Fidelity_Trap_Paper_EN.pdf"
 citation_doi = "10.5281/zenodo.25267239"
-citation_language = "ko"
+citation_language = "en"
+citation_keywords = ["Trail-Fidelity Trap", "Convergent Fragility", "Algorithmic Monoculture", "Model Collapse", "ENAQT", "Quantum Scattering", "Adaptive Foraging Error", "Ant Mill", "Hyper-Pheromone", "Time-Varying Human Goals", "경로 충실성의 함정", "양자 산란", "수렴 취약성"]
 +++
 
 {{< ai_summary >}}
@@ -22,7 +23,7 @@ citation_language = "ko"
 {{< /ai_summary >}}
 
 <div class="my-6 p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/60">
-  <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">Connected Research &amp; Media Hub · Daeyoung Kim (ORCID: 0009-0006-0636-9273)</div>
+  <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">Connected Research &amp; Media Hub · 김대영 (Daeyoung Kim) · Independent Researcher (ORCID: 0009-0006-0636-9273)</div>
   <ul class="space-y-1.5 text-sm md:text-base m-0 pl-5">
     <li><strong>영구 DOI (Zenodo Open Access):</strong> <a href="https://doi.org/10.5281/zenodo.25267239" target="_blank" rel="noopener">10.5281/zenodo.25267239</a> · <a href="https://osf.io/preprints/metaarxiv/upbr7_v1" target="_blank" rel="noopener">MetaArXiv (OSF)</a></li>
     <li><strong>영문 학술논문 전문 (PDF, 21p):</strong> <a href="/papers/The_Trail_Fidelity_Trap_Paper_EN.pdf" target="_blank" rel="noopener">The_Trail_Fidelity_Trap_Paper_EN.pdf</a></li>
@@ -271,8 +272,9 @@ $$\mathrm{Var}(\bar{\varepsilon}) = \frac{\sigma^2}{N} + \frac{N-1}{N}\,\bar{\rh
 
 ## English Executive Abstract & Academic Citation
 
-**Title:** *The Trail-Fidelity Trap: Quantum Scattering, Time-Varying Human Goals, and Convergent Fragility in the Age of AI*
-**Author:** Daeyoung Kim (`Independent Researcher`, `thelogosdev@gmail.com`, ORCID: [0009-0006-0636-9273](https://orcid.org/0009-0006-0636-9273))
+**Title:** *The Trail-Fidelity Trap: Quantum Scattering, Time-Varying Human Goals, and Convergent Fragility in the Age of AI* (`경로 충실성의 함정: AI 시대의 양자 산란, 시계열 목표 변화, 그리고 수렴 취약성`)
+**Author:** 김대영 / Daeyoung Kim (`Independent Researcher`, `thelogosdev@gmail.com`, ORCID: [0009-0006-0636-9273](https://orcid.org/0009-0006-0636-9273))
+**Permanent DOI (Zenodo Open Access):** [10.5281/zenodo.25267239](https://doi.org/10.5281/zenodo.25267239) · **Preprint (OSF MetaArXiv):** [osf.io/preprints/metaarxiv/upbr7_v1](https://osf.io/preprints/metaarxiv/upbr7_v1)
 **Downloads:** [Full English Manuscript (PDF, 21 pages)](/papers/The_Trail_Fidelity_Trap_Paper_EN.pdf) | [Full Korean Manuscript (PDF, 21 pages)](/papers/The_Trail_Fidelity_Trap_Paper_KO.pdf)
 
 > **Abstract Summary:** Efficiency is often equated with eliminating detours—like a laser locking all photons into a single monochromatic mode. Yet quantum electrodynamics (Feynman path integrals) and photosynthetic Environment-Assisted Quantum Transport (ENAQT) reveal a counterintuitive physical law: moderate scattering and non-zero exploratory dispersion unlock global efficiency and escape localization traps when energy landscapes are disordered or shifting. Across macro-scale ecology, Proverbs 6:6–8 describes decentralized ants thriving *without chief or ruler*; behavioral ecology (Deneubourg et al., 1983) demonstrates that this resilience depends on adaptive foraging errors and pheromone volatility—whereas error-free fidelity collapses into a fatal *Ant Mill*. Adding a historical time-series boundary from Harari (*Nexus*, 2024) and Clausewitz (*On War*), human political and societal goals evolve over irreversible time ($\partial U_t / \partial t \neq 0$), so yesterday's tactical optimum (Napoleon's battles) cannot optimize tomorrow's moving strategic horizon. Foundation models act as an artificial *Hyper-Pheromone* that suppresses tail exploration while driving cross-agent error correlation $\bar{\rho} \to 1$, manifesting as **Acute Convergent Fragility** in financial markets and **Chronic Convergent Fragility** in scientific discovery.
@@ -282,6 +284,7 @@ $$\mathrm{Var}(\bar{\varepsilon}) = \frac{\sigma^2}{N} + \frac{N-1}{N}\,\bar{\rh
   title   = {The Trail-Fidelity Trap: Quantum Scattering, Time-Varying Human Goals, and Convergent Fragility in the Age of AI},
   author  = {Kim, Daeyoung},
   year    = {2026},
+  doi     = {10.5281/zenodo.25267239},
   note    = {Independent Researcher preprint; ORCID 0009-0006-0636-9273},
   url     = {https://thelogos.dev/posts/trail-fidelity-trap/}
 }

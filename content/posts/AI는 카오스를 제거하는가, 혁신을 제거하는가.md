@@ -98,6 +98,13 @@ AI는 카오스를 제거하는 기계라기보다, 우리가 무엇을 남기�
 
 AI 시대에 필요한 것은 더 많은 혼란이 아니다. 서로 다른 생각이 사라지기 전에 잠시 머물 수 있는 공간, 그리고 그 생각을 현실과 만나게 할 수 있는 인내다. 문제는 AI가 아니다. AI로 모든 변동성을 지워 버리려는 우리의 선택일 수 있다.
 
+---
+
+> **연결 학술논문 안내 (김대영 · Daeyoung Kim, 2026):**
+> 이 글의 'AI가 변동성과 카오스를 지워 혁신을 위축시키는 역설'을 양자 산란(ENAQT)·개미 탐색 오류·금융/과학 수렴 취약성으로 체계화한 21쪽 학제간 정식 논문을 공개했습니다.
+> - **논문 본문 & 인터랙티브 시뮬레이터:** [경로 충실성의 함정 (The Trail-Fidelity Trap)](/posts/trail-fidelity-trap/)
+> - **영문 PDF (21p):** [The_Trail_Fidelity_Trap_Paper_EN.pdf](/papers/The_Trail_Fidelity_Trap_Paper_EN.pdf) · **영구 DOI:** [10.5281/zenodo.25267239](https://doi.org/10.5281/zenodo.25267239)
+
 [1]: https://www.theatlantic.com/newsletters/archive/2022/10/sabermetrics-analytics-ruined-baseball-sports-music-film/671924/ "What Moneyball Has Done to American Culture"
 [2]: https://www.science.org/doi/10.1126/sciadv.adn5290 "Generative AI enhances individual creativity but reduces collective diversity"
 [3]: https://www.nature.com/articles/s41586-022-04643-y "Virtual communication curbs creative idea generation"

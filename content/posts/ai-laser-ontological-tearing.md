@@ -227,3 +227,10 @@ AI는 인간의 많은 기능을 대체할 수 있다. 하지만 인간이 세�
 - Anthropic, "Constitutional AI: Harmlessness from AI Feedback", 2022-12-15. URL: https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback
 - Xuezhi Wang et al., "Self-Consistency Improves Chain of Thought Reasoning in Language Models", arXiv:2203.11171, 2022-03-21. URL: https://arxiv.org/abs/2203.11171
 - Shunyu Yao et al., "Tree of Thoughts: Deliberate Problem Solving with Large Language Models", arXiv:2305.10601, 2023-05-17. URL: https://arxiv.org/abs/2305.10601
+
+---
+
+> **연결 학술논문 안내 (김대영 · Daeyoung Kim, 2026):**
+> 이 글의 '레이저형 지능'과 산란 탐색의 대비를 양자전기역학(Feynman)·광합성 ENAQT·잠언 6장 개미·시계열 목표 변화로 정식 수리·학제간 논문으로 발전시켰습니다.
+> - **논문 본문 & 인터랙티브 시뮬레이터:** [경로 충실성의 함정 (The Trail-Fidelity Trap)](/posts/trail-fidelity-trap/)
+> - **영문 PDF (21p):** [The_Trail_Fidelity_Trap_Paper_EN.pdf](/papers/The_Trail_Fidelity_Trap_Paper_EN.pdf) · **영구 DOI:** [10.5281/zenodo.25267239](https://doi.org/10.5281/zenodo.25267239)
