@@ -7,6 +7,8 @@ categories = ["engineering"]
 tags = ["Brownian Motion", "브라운 운동", "확률과정", "랜덤워크", "확산", "통계물리", "마코프 확장"]
 mentions = ["Brownian Motion", "Wiener Process", "Diffusion", "Random Walk", "Stochastic Process", "Stokes-Einstein Relation", "Kalman Filter"]
 description = "브라운 운동은 액체나 기체 속 작은 입자가 불규칙하게 흔들리는 현상이다. 보이지 않는 분자 충돌이 어떻게 관찰 가능한 확산, 정규분포, 랜덤워크, 확률미분방정식으로 이어지는지 직관과 수식으로 정리한다."
+audio = "/audio/기울지 않는 능선.mp3"
+audio_title = "기울지 않는 능선"
 +++
 
 {{< ai_summary >}}
