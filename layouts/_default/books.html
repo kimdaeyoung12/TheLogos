@@ -1,0 +1,422 @@
+{{ define "main" }}
+{{- $data := site.Data.books -}}
+{{- $books := slice -}}
+{{- if and $data $data.books -}}
+    {{- $books = $data.books -}}
+{{- end -}}
+{{- $completedCount := 0 -}}
+{{- range $books -}}
+    {{- if hasPrefix .status "완독" -}}
+        {{- $completedCount = add $completedCount 1 -}}
+    {{- end -}}
+{{- end -}}
+
+<article class="article article--books" style="--cat-color: var(--folio-gold);">
+    <header class="article-header books-header">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol class="breadcrumb-list">
+                <li class="breadcrumb-item"><a href="{{ "/" | absURL }}">홈</a></li>
+                <li class="breadcrumb-item">
+                    <span class="breadcrumb-separator">/</span>
+                    <a href="{{ "/about/" | absURL }}">소개</a>
+                </li>
+                <li class="breadcrumb-item current">
+                    <span class="breadcrumb-separator">/</span>
+                    <span>{{ .Title }}</span>
+                </li>
+            </ol>
+        </nav>
+
+        <div class="header-container books-header-inner">
+            <div class="article-category">
+                <span class="category-badge">Reading Archive</span>
+                <span class="category-line">사유의 바탕이 된 독서 기록을 차곡차곡 모았습니다.</span>
+            </div>
+            <h1 class="article-title">{{ .Title }}</h1>
+            {{- with .Params.description }}
+            <p class="article-dek">{{ . }}</p>
+            {{- end }}
+
+            <div class="books-summary-bar" aria-label="독서 요약">
+                <div class="books-stat">
+                    <span class="books-stat__label">완독</span>
+                    <strong class="books-stat__value">{{ $completedCount }}권</strong>
+                </div>
+                <div class="books-stat">
+                    <span class="books-stat__label">출처</span>
+                    <strong class="books-stat__value">{{ with $data.source }}{{ . }}{{ else }}리더스 (Readers){{ end }}</strong>
+                </div>
+                {{- with $data.updated_at }}
+                <div class="books-stat">
+                    <span class="books-stat__label">기준일</span>
+                    <strong class="books-stat__value">{{ . }}</strong>
+                </div>
+                {{- end }}
+                <a class="books-back-link" href="/about/">소개 페이지로 돌아가기</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="books-shell" aria-label="완독 도서 목록">
+        <div class="books-toolbar">
+            <label class="books-search" for="books-search-input">
+                <svg class="books-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                    id="books-search-input"
+                    type="search"
+                    placeholder="제목 또는 저자로 검색"
+                    autocomplete="off"
+                    aria-label="도서 제목 또는 저자 검색"
+                >
+            </label>
+            <p class="books-count" id="books-visible-count" aria-live="polite">총 {{ len $books }}권 표시 중</p>
+        </div>
+
+        <div class="books-grid" id="books-grid">
+            {{- range $idx, $book := $books }}
+            {{- $num := add $idx 1 -}}
+            <article class="book-card" data-title="{{ lower $book.title }}" data-author="{{ lower $book.author }}">
+                <div class="book-card__top">
+                    <span class="book-card__index">{{ printf "%03d" $num }}</span>
+                    <span class="book-card__status">{{ $book.status }}</span>
+                </div>
+
+                <h2 class="book-card__title">
+                    {{- if $book.url -}}
+                    <a href="{{ $book.url }}" target="_blank" rel="noopener noreferrer">{{ $book.title }}</a>
+                    {{- else -}}
+                    <span>{{ $book.title }}</span>
+                    {{- end -}}
+                </h2>
+
+                <p class="book-card__author">{{ $book.author }}</p>
+
+                {{- if $book.url -}}
+                <div class="book-card__footer">
+                    <a class="book-card__link" href="{{ $book.url }}" target="_blank" rel="noopener noreferrer">
+                        <span>도서 소개 보기{{ with $book.url_source }} ({{ . }}){{ end }}</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </a>
+                </div>
+                {{- end -}}
+            </article>
+            {{- end }}
+        </div>
+
+        <div class="books-empty" id="books-empty" hidden>
+            <p>검색어와 일치하는 도서가 없습니다.</p>
+        </div>
+    </section>
+</article>
+
+{{- $single_css := resources.Get "css/single.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $single_css.Permalink }}" integrity="{{ $single_css.Data.Integrity }}">
+
+<style>
+.article.article--books {
+    --article-ink: var(--folio-ink, #16202e);
+    --article-muted: var(--folio-muted, #526071);
+    --article-line: var(--folio-line, #ddd8cc);
+    --article-surface: var(--folio-surface, #ffffff);
+    --article-surface-hover: var(--folio-surface-hover, #fcfaf5);
+    --article-gold: var(--folio-gold, #8a6627);
+    --article-gold-soft: var(--folio-gold-soft, rgba(138, 102, 39, 0.1));
+    min-height: 100vh;
+}
+
+.article.article--books .books-header {
+    margin: 0 auto;
+    max-width: 1102px;
+    border-bottom: 1px solid var(--article-line);
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+.article.article--books .books-header-inner {
+    background: transparent;
+    border: 0;
+    border-left: 3px solid var(--article-gold);
+    border-radius: 0;
+    box-shadow: none;
+    max-width: 100%;
+    padding: 8px 0 12px 24px;
+}
+
+.books-summary-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-top: 24px;
+}
+
+.books-stat {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.books-stat__label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--article-muted);
+    text-transform: uppercase;
+}
+
+.books-stat__value {
+    font-family: "Noto Serif KR", Georgia, serif;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--article-ink);
+}
+
+.books-back-link {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 15px;
+    border-radius: 999px;
+    border: 1px solid var(--article-line);
+    background: var(--article-surface);
+    color: var(--article-ink);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.books-back-link:hover {
+    border-color: var(--article-gold);
+    color: var(--article-gold);
+    background: var(--article-surface-hover);
+}
+
+.books-shell {
+    max-width: 1102px;
+    margin: 28px auto 0;
+    padding: 0 4px;
+}
+
+.books-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.books-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1 1 320px;
+    max-width: 460px;
+}
+
+.books-search__icon {
+    position: absolute;
+    left: 14px;
+    color: var(--article-muted);
+    pointer-events: none;
+}
+
+.books-search input {
+    width: 100%;
+    height: 44px;
+    padding: 0 16px 0 42px;
+    border-radius: 999px;
+    border: 1px solid var(--article-line);
+    background: var(--article-surface);
+    color: var(--article-ink);
+    font-family: "Pretendard", "Work Sans", system-ui, sans-serif;
+    font-size: 0.94rem;
+    outline: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.books-search input::placeholder {
+    color: var(--article-muted);
+}
+
+.books-search input:focus {
+    border-color: var(--article-gold);
+    box-shadow: 0 0 0 3px var(--article-gold-soft);
+}
+
+.books-count {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--article-muted);
+}
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.book-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 22px;
+    border-radius: 14px;
+    border: 1px solid var(--article-line);
+    background: var(--article-surface);
+    transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.book-card:hover {
+    border-color: var(--article-gold);
+    background: var(--article-surface-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--folio-shadow, 0 10px 28px rgba(18, 28, 45, 0.06));
+}
+
+.book-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.book-card__index {
+    font-family: "Work Sans", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--article-muted);
+}
+
+.book-card__status {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--article-gold-soft);
+    color: var(--article-gold);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.book-card__title {
+    margin: 0;
+    font-family: "Noto Serif KR", Georgia, serif;
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.42;
+    letter-spacing: -0.02em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    color: var(--article-ink);
+}
+
+.book-card__title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+
+.book-card__title a:hover {
+    color: var(--article-gold);
+}
+
+.book-card__author {
+    margin: 0;
+    font-size: 0.91rem;
+    line-height: 1.5;
+    color: var(--article-muted);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+.book-card__footer {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid color-mix(in srgb, var(--article-line) 75%, transparent);
+}
+
+.book-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--article-gold);
+    text-decoration: none;
+    transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.book-card__link:hover {
+    opacity: 0.82;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.books-empty {
+    margin-top: 24px;
+    padding: 40px 24px;
+    border-radius: 14px;
+    border: 1px dashed var(--article-line);
+    text-align: center;
+    color: var(--article-muted);
+    font-size: 0.95rem;
+}
+
+@media (max-width: 760px) {
+    .books-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .books-back-link {
+        margin-left: 0;
+    }
+
+    .article.article--books .books-header-inner {
+        padding-left: 16px;
+    }
+}
+</style>
+
+<script>
+(function () {
+    const input = document.getElementById("books-search-input");
+    const cards = Array.from(document.querySelectorAll("#books-grid .book-card"));
+    const countEl = document.getElementById("books-visible-count");
+    const emptyEl = document.getElementById("books-empty");
+    if (!input || !cards.length) return;
+
+    function applyFilter() {
+        const q = (input.value || "").trim().toLowerCase();
+        let visible = 0;
+        for (const card of cards) {
+            const title = card.dataset.title || "";
+            const author = card.dataset.author || "";
+            const match = !q || title.includes(q) || author.includes(q);
+            card.hidden = !match;
+            if (match) visible += 1;
+        }
+        if (countEl) {
+            countEl.textContent = q
+                ? `검색 결과 ${visible}권 / 전체 ${cards.length}권`
+                : `총 ${cards.length}권 표시 중`;
+        }
+        if (emptyEl) {
+            emptyEl.hidden = visible !== 0;
+        }
+    }
+
+    input.addEventListener("input", applyFilter);
+})();
+</script>
+{{ end }}

@@ -88,6 +88,7 @@ The Logos는 **기독교 신앙에 뿌리를 둔 엔지니어의 관점**으로 
 
 ### 공식 채널
 - YouTube: [@thelogos_dev](https://www.youtube.com/@thelogos_dev)
+- 읽은 책 서재: [완독한 책 목록 보기](/books/)
 
 ---
 
