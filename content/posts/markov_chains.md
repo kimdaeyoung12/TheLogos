@@ -5,6 +5,8 @@ draft = false
 categories = ["engineering"]
 tags = ["마코프 체인", "확률론", "전이 행렬", "정상 분포", "MCMC", "페이지랭크", "강화 학습"]
 mentions = ["Markov Chain", "Transition Probability Matrix", "Stationary Distribution", "PageRank", "MCMC", "Reinforcement Learning", "Chapman-Kolmogorov"]
+audio = "/audio/지금 닿은 홈 위에서.mp3"
+audio_title = "지금 닿은 홈 위에서"
 +++
 
 {{< ai_summary >}}
