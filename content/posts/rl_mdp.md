@@ -7,6 +7,8 @@ categories = ["engineering"]
 tags = ["Reinforcement Learning", "MDP", "Markov Decision Process", "AI", "제어", "마코프 확장"]
 mentions = ["Reinforcement Learning", "Markov Decision Process", "Value Iteration", "Policy", "Reward", "Discount Factor"]
 description = "MDP는 상태, 행동, 전이확률, 보상, 할인율로 순차적 의사결정 문제를 표현하는 틀이다. 강화학습은 이 틀 위에서 경험을 통해 장기 보상을 극대화하는 정책을 학습한다."
+audio = "/audio/멀다는 이유로.mp3"
+audio_title = "멀다는 이유로"
 +++
 
 {{< ai_summary >}}
