@@ -1,6 +1,7 @@
 {{- /* Global Partial: Header */}}
 {{- $isHome := .IsHome -}}
 {{- $isPosts := eq .Section "posts" -}}
+{{- $isBooks := eq .RelPermalink "/books/" -}}
 {{- $isAbout := eq .RelPermalink "/about/" -}}
 {{- $isNetwork := eq .RelPermalink "/network/" -}}
 <header
@@ -21,6 +22,8 @@
                 href="{{ "" | absLangURL }}"{{ if $isHome }} aria-current="page"{{ end }}>홈</a>
             <a class="text-sm font-medium transition-colors"
                 href="{{ "posts/" | absLangURL }}"{{ if $isPosts }} aria-current="page"{{ end }}>전체 글</a>
+            <a class="text-sm font-medium transition-colors"
+                href="{{ "books/" | absLangURL }}"{{ if $isBooks }} aria-current="page"{{ end }}>읽은 책</a>
             <a class="text-sm font-medium transition-colors"
                 href="{{ "about/" | absLangURL }}"{{ if $isAbout }} aria-current="page"{{ end }}>소개</a>
             <a class="text-sm font-medium transition-colors"
@@ -86,6 +89,7 @@
         aria-hidden="true">
         <a class="text-base font-medium" href="{{ "" | absLangURL }}"{{ if $isHome }} aria-current="page"{{ end }}>홈</a>
         <a class="text-base font-medium" href="{{ "posts/" | absLangURL }}"{{ if $isPosts }} aria-current="page"{{ end }}>전체 글</a>
+        <a class="text-base font-medium" href="{{ "books/" | absLangURL }}"{{ if $isBooks }} aria-current="page"{{ end }}>읽은 책</a>
         <a class="text-base font-medium" href="{{ "about/" | absLangURL }}"{{ if $isAbout }} aria-current="page"{{ end }}>소개</a>
         <a class="text-base font-medium" href="{{ "network/" | absLangURL }}"{{ if $isNetwork }} aria-current="page"{{ end }}>지식지도</a>
         <a class="text-base font-medium" href="/yeobaek/">여백 꿈 노트</a>
